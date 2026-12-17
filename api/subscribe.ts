@@ -1,10 +1,16 @@
-import { validateEmail } from '../src/lib/validate'
+// Vercel version of POST /api/subscribe. Same rules as src/worker/index.ts and
+// src/lib/validate.ts. It is a demo and does not save the address.
 
-// Vercel version of POST /api/subscribe. It checks the address and says OK.
-// It is a demo and does not save the address.
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 type Req = { method?: string; body?: unknown }
 type Res = { status: (code: number) => { json: (body: unknown) => void } }
+
+function validateEmail(email: string): string | undefined {
+  if (!email.trim()) return 'Enter your email address.'
+  if (!EMAIL_RE.test(email.trim())) return 'Enter a valid email address, like you@company.com.'
+  return undefined
+}
 
 export default function handler(req: Req, res: Res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' })
