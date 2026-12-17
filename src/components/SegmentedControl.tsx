@@ -54,7 +54,7 @@ export function SegmentedControl<T extends string>({
             className={cx(
               'relative flex items-center gap-2 whitespace-nowrap rounded-full font-medium transition-colors round',
               size === 'sm' ? 'h-10 px-3.5 text-[13px] sm:h-9' : 'h-10 px-5 text-[14px]',
-              on ? 'text-white' : 'text-muted hover:text-white',
+              on ? 'text-white' : 'text-muted hover:text-fg',
             )}
           >
             {on && (

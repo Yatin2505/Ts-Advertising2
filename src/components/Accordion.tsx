@@ -30,7 +30,7 @@ export function Accordion({ items, defaultOpen = 0, className }: { items: Accord
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-                  className={cx('ml-auto grid size-8 shrink-0 place-items-center rounded-full round', isOpen ? 'bg-violet' : 'bg-white/[0.06]')}
+                  className={cx('ml-auto grid size-8 shrink-0 place-items-center rounded-full round', isOpen ? 'bg-violet text-white' : 'bg-tint-strong')}
                 >
                   <Plus className="size-4" aria-hidden />
                 </motion.span>

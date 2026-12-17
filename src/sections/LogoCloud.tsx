@@ -13,7 +13,7 @@ const glyphs = [
 export function LogoCloud() {
   const row = [...logos, ...logos]
   return (
-    <section className="relative border-y border-white/[0.06] py-12">
+    <section className="relative border-y border-hairline py-12">
       <Container>
         <Reveal>
           <p className="text-center text-[14px] text-faint">Trusted by 150+ local businesses and growing brands</p>
@@ -22,7 +22,7 @@ export function LogoCloud() {
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
         <div className="flex w-max animate-marquee items-center gap-16 pr-16 hover:[animation-play-state:paused]">
           {row.map((name, i) => (
-            <div key={i} className="flex items-center gap-2.5 text-[#7c7c83] transition-colors duration-300 hover:text-white">
+            <div key={i} className="flex items-center gap-2.5 text-faint transition-colors duration-300 hover:text-fg">
               <svg viewBox="0 0 18 18" className="size-[18px] fill-current" aria-hidden>
                 {glyphs[i % glyphs.length]}
               </svg>

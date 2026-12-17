@@ -36,7 +36,7 @@ export function NotFound() {
           {notFound.title}
         </h1>
         <p className="mt-4 max-w-[480px] text-[17px] leading-relaxed text-muted">{notFound.body}</p>
-        <p className="mt-3 max-w-full truncate rounded-[8px] bg-white/[0.05] px-2.5 py-1 font-mono text-[13px] text-muted">{path}</p>
+        <p className="mt-3 max-w-full truncate rounded-[8px] bg-tint-strong px-2.5 py-1 font-mono text-[13px] text-muted">{path}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Button href="/" size="lg">
             <ArrowLeft className="size-[18px] transition-transform group-hover/button:-translate-x-1" aria-hidden />

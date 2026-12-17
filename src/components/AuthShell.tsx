@@ -29,13 +29,13 @@ export function AuthShell({ title, body, children, footer }: { title: string; bo
             <h1 className="mt-5 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.038em] sm:text-[40px]">{title}</h1>
             <p className="mt-3 text-[16px] leading-relaxed text-muted">{body}</p>
             <div className="mt-8">{children}</div>
-            <div className="mt-8 border-t border-white/[0.06] pt-6 text-center text-[14px] text-muted">{footer}</div>
+            <div className="mt-8 border-t border-hairline pt-6 text-center text-[14px] text-muted">{footer}</div>
           </Card>
           <p className="mx-auto mt-4 max-w-[520px] text-center text-[13px] text-muted">{auth.demoNote}</p>
         </motion.div>
 
         <div className="relative hidden h-[600px] lg:block" aria-hidden>
-          <div className="absolute left-1/2 top-1/2 h-[480px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(92_84_228/0.25),transparent)] blur-2xl round" />
+          <div className="absolute left-1/2 top-1/2 h-[480px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round" />
           <motion.div
             className="absolute left-[4%] top-[40px] origin-top-left scale-[0.9]"
             initial={{ opacity: 0, x: 40, rotate: -2 }}
@@ -64,7 +64,7 @@ export function AuthShell({ title, body, children, footer }: { title: string; bo
             <figcaption className="mt-4 flex items-center gap-3">
               <Avatar name={auth.panel.name} size={36} />
               <span className="text-[13px] leading-tight">
-                <span className="block font-medium text-white">{auth.panel.name}</span>
+                <span className="block font-medium text-fg">{auth.panel.name}</span>
                 <span className="text-muted">{auth.panel.role}</span>
               </span>
             </figcaption>

@@ -90,7 +90,7 @@ export function AdsCard() {
   const { bars, days } = featuresPage.mocks.ads
   const max = Math.max(...bars)
   return (
-    <div className="depth relative w-full rounded-[24px] bg-surface p-5 text-white">
+    <div className="depth relative w-full rounded-[24px] bg-surface p-5 text-fg">
       <div className="flex items-center gap-2">
         <span className="relative grid size-2.5 place-items-center">
           <span className="absolute inline-flex size-2.5 animate-pulse-dot rounded-full bg-[#4ade80] round" />
@@ -105,14 +105,14 @@ export function AdsCard() {
         {bars.map((h, i) => (
           <div key={i} className="flex flex-1 flex-col items-center gap-2">
             <div
-              className={i === bars.length - 2 ? 'w-full rounded-t-[6px] bg-violet' : 'w-full rounded-t-[6px] bg-white/[0.12]'}
+              className={i === bars.length - 2 ? 'w-full rounded-t-[6px] bg-violet' : 'w-full rounded-t-[6px] bg-tint-hover'}
               style={{ height: `${(h / max) * 100}px` }}
             />
             <span className="text-[11px] text-faint">{days[i]}</span>
           </div>
         ))}
       </div>
-      <div className="mt-4 border-t border-white/[0.08] pt-3 text-[13px] text-muted">
+      <div className="mt-4 border-t border-hairline pt-3 text-[13px] text-muted">
         Google · Instagram · Facebook
       </div>
     </div>

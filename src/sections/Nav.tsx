@@ -6,6 +6,7 @@ import { Button } from '../components/Button'
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
@@ -38,7 +39,7 @@ export function Nav() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={cx(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,padding,box-shadow] duration-300',
-        scrolled ? 'bg-black/70 py-3 shadow-[0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl' : 'py-5 lg:pt-[45px] lg:pb-4',
+        scrolled ? 'bg-panel py-3 shadow-[0_1px_0_var(--color-hairline)] backdrop-blur-xl' : 'py-5 lg:pt-[45px] lg:pb-4',
       )}
     >
       <Container className="relative flex items-center justify-between">
@@ -54,7 +55,7 @@ export function Nav() {
                 aria-current={isCurrent(link.href, path) ? 'page' : undefined}
                 className={cx(
                   'relative py-2 text-[17px] tracking-[-0.01em] transition-colors duration-200',
-                  isActive ? 'text-violet-text' : 'text-white hover:text-white/70',
+                  isActive ? 'text-violet-text' : 'text-fg hover:text-fg/70',
                 )}
               >
                 {link.label}
@@ -74,10 +75,11 @@ export function Nav() {
           <Button href={nav.cta.href} variant="dark" className="!px-[24px] max-sm:!hidden">
             {nav.cta.label}
           </Button>
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="grid size-11 place-items-center rounded-[12px] bg-[#1a1a1b] transition-colors hover:bg-[#252527] lg:hidden"
+            className="grid size-11 place-items-center rounded-[12px] bg-btn-dark text-white transition-colors hover:bg-btn-dark-hover lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
             aria-haspopup="dialog"
@@ -98,8 +100,8 @@ export function Nav() {
                   onClick={() => setOpen(false)}
                   aria-current={current ? 'page' : undefined}
                   className={cx(
-                    'group flex min-h-[52px] items-center rounded-[14px] px-3 font-display text-[24px] font-semibold tracking-[-0.03em] transition-colors hover:bg-white/[0.05]',
-                    current ? 'text-violet-text' : 'text-white',
+                    'group flex min-h-[52px] items-center rounded-[14px] px-3 font-display text-[24px] font-semibold tracking-[-0.03em] transition-colors hover:bg-tint-strong',
+                    current ? 'text-violet-text' : 'text-fg',
                   )}
                 >
                   {link.label}

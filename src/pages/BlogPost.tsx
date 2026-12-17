@@ -69,7 +69,7 @@ function CopyLink() {
           transition={{ duration: 0.15 }}
           className="grid place-items-center"
         >
-          {state === 'copied' ? <Check className="size-4 text-[#4ade80]" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
+          {state === 'copied' ? <Check className="size-4 text-good" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
         </motion.span>
       </AnimatePresence>
       {state === 'copied' ? 'Copied' : state === 'failed' ? 'Copy failed' : 'Copy link'}
@@ -83,7 +83,7 @@ function Block({ block }: { block: PostBlock }) {
       return <h2 className="mt-12 font-display text-[26px] font-semibold leading-tight tracking-[-0.03em] text-balance sm:text-[30px]">{block.text}</h2>
     case 'quote':
       return (
-        <figure className="relative my-10 rounded-card-sm border-l-[3px] border-violet-text bg-white/[0.03] py-6 pr-6 pl-7">
+        <figure className="relative my-10 rounded-card-sm border-l-[3px] border-violet-text bg-tint py-6 pr-6 pl-7">
           <blockquote className="font-display text-[22px] font-medium leading-snug tracking-[-0.025em] text-balance sm:text-[26px]">“{block.text}”</blockquote>
           {block.cite ? <figcaption className="mt-4 text-[14px] text-muted">— {block.cite}</figcaption> : null}
         </figure>
@@ -93,7 +93,7 @@ function Block({ block }: { block: PostBlock }) {
         <ul className="mt-6 flex flex-col gap-3">
           {block.items.map((item) => (
             <li key={item} className="flex items-start gap-3 text-[17px] leading-relaxed text-soft">
-              <span className="mt-[5px] grid size-5 shrink-0 place-items-center rounded-full bg-violet round">
+              <span className="mt-[5px] grid size-5 shrink-0 place-items-center rounded-full bg-violet text-white round">
                 <Check className="size-3" strokeWidth={3} aria-hidden />
               </span>
               {item}
@@ -122,7 +122,7 @@ export function BlogPost({ slug }: { slug?: string }) {
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/blog"
-                  className="group inline-flex min-h-10 items-center gap-2 rounded-[10px] pr-2 text-[14px] text-muted transition-colors hover:text-white"
+                  className="group inline-flex min-h-10 items-center gap-2 rounded-[10px] pr-2 text-[14px] text-muted transition-colors hover:text-fg"
                 >
                   <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden />
                   All articles
@@ -181,7 +181,7 @@ export function BlogPost({ slug }: { slug?: string }) {
             {post.body.map((b, i) => (
               <Block key={i} block={b} />
             ))}
-            <div className="mt-14 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-8">
+            <div className="mt-14 flex flex-wrap items-center gap-4 border-t border-hairline pt-8">
               <Avatar name={post.author.name} size={52} />
               <div className="leading-tight">
                 <div className="text-[13px] text-muted">Written by</div>

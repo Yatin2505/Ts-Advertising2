@@ -68,11 +68,11 @@ const toc = [
 
 function Block({ id, title, usage, children }: { id: string; title: string; usage?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-white/[0.06] py-14 first:border-t-0 first:pt-0">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-hairline py-14 first:border-t-0 first:pt-0">
       <h2 id={`${id}-h`} className="font-display text-[30px] font-semibold tracking-[-0.035em]">
         {title}
       </h2>
-      {usage ? <div className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-muted [&_code]:rounded-[6px] [&_code]:bg-white/[0.06] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_code]:text-soft">{usage}</div> : null}
+      {usage ? <div className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-muted [&_code]:rounded-[6px] [&_code]:bg-tint-strong [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_code]:text-soft">{usage}</div> : null}
       <div className="mt-8 flex flex-col gap-8">{children}</div>
     </section>
   )
@@ -100,10 +100,10 @@ const variants: ButtonVariant[] = ['primary', 'dark', 'outline', 'light', 'ghost
 const sizes: ButtonSize[] = ['sm', 'md', 'lg']
 const sim: Record<ButtonVariant, string> = {
   primary: '!bg-violet-hover',
-  dark: '!bg-[#252527]',
-  outline: '!bg-white/[0.07]',
+  dark: '!bg-btn-dark-hover',
+  outline: '!bg-tint-hover',
   light: '!bg-[#ececf1]',
-  ghost: '!text-white',
+  ghost: '!text-fg',
 }
 const focusSim = 'outline outline-2 outline-offset-2 outline-[rgb(92_84_228/0.8)]'
 
@@ -127,7 +127,7 @@ function MotionDemo() {
                 {t.duration * 1000}ms · {t.ease}
               </div>
             </div>
-            <div className="relative h-8 rounded-full bg-white/[0.04] round">
+            <div className="relative h-8 rounded-full bg-tint round">
               <motion.span
                 key={run}
                 className="absolute top-1 left-1 size-6 rounded-full bg-violet round"
@@ -155,7 +155,7 @@ function KeyframeDemo() {
       </div>
       <div key={run} className="grid grid-cols-2 gap-4 sm:grid-cols-5">
         {keyframes.map((k) => (
-          <div key={k.name} className="flex flex-col items-center gap-3 rounded-[16px] bg-white/[0.03] p-4 text-center">
+          <div key={k.name} className="flex flex-col items-center gap-3 rounded-[16px] bg-tint p-4 text-center">
             <div className="grid h-16 w-full place-items-center overflow-hidden">
               {k.name === 'marquee' ? (
                 <div className="flex w-max animate-marquee gap-3 text-[13px] text-muted">
@@ -165,7 +165,7 @@ function KeyframeDemo() {
                 </div>
               ) : k.name === 'sheen' ? (
                 <div className="relative h-10 w-20 overflow-hidden rounded-[8px] bg-raised">
-                  <div className="absolute inset-y-[-20%] left-0 w-[40%] animate-sheen bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+                  <div className="absolute inset-y-[-20%] left-0 w-[40%] animate-sheen bg-gradient-to-r from-transparent via-fg/30 to-transparent" />
                 </div>
               ) : k.name === 'pulse-dot' ? (
                 <span className="size-3 animate-pulse-dot rounded-full bg-up round" />
@@ -198,7 +198,7 @@ function FormStates() {
           {(p) => <Input {...p} placeholder="you@company.com" />}
         </Field>
         <Field label="Focus (simulated)">
-          {(p) => <Input {...p} defaultValue="you@ts-advertising.example" className="!bg-white/[0.08] !ring-2 !ring-violet-text" />}
+          {(p) => <Input {...p} defaultValue="you@ts-advertising.example" className="!bg-tint-hover !ring-2 !ring-violet-text" />}
         </Field>
         <Field label="Error" error="Enter a valid email address, like you@company.com.">
           {(p) => <Input {...p} value={email} onChange={(e) => setEmail(e.target.value)} />}
@@ -374,7 +374,7 @@ export function StyleGuide() {
       />
       <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 pb-24 sm:px-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-[45px]">
         <nav aria-label="Style guide sections" className="hidden lg:block">
-          <ul className="sticky top-[96px] flex flex-col gap-0.5 border-l border-white/[0.08]">
+          <ul className="sticky top-[96px] flex flex-col gap-0.5 border-l border-hairline">
             {toc.map((t) => (
               <li key={t.id}>
                 <Link
@@ -382,7 +382,7 @@ export function StyleGuide() {
                   aria-current={active === t.id ? 'location' : undefined}
                   className={cx(
                     '-ml-px flex min-h-[34px] items-center border-l-2 pl-4 text-[14px] transition-colors',
-                    active === t.id ? 'border-violet-text text-white' : 'border-transparent text-muted hover:text-white',
+                    active === t.id ? 'border-violet-text text-fg' : 'border-transparent text-muted hover:text-fg',
                   )}
                 >
                   {t.label}
@@ -394,14 +394,14 @@ export function StyleGuide() {
 
         <div className="min-w-0">
           {/* ---------------- Tokens ---------------- */}
-          <Block id="colour" title="Colour" usage={<>Pure black canvas, white type and one violet accent. Use tokens as Tailwind classes: <code>bg-surface</code>, <code>text-muted</code>, <code>bg-violet</code>. Green means money in; coral means a limit or an error.</>}>
+          <Block id="colour" title="Colour" usage={<>The site has a dark theme and a light theme; the toggle in the nav switches them. The hex values below are the dark theme. Both themes share the same tokens, so use the token classes, not raw colours: <code>bg-surface</code>, <code>text-muted</code>, <code>bg-violet</code>. Violet is the one brand accent. Green means good news; coral means a limit or an error.</>}>
             {colorTokens.map((g) => (
               <div key={g.group}>
                 <h3 className="mb-3 text-[14px] font-medium text-soft">{g.group}</h3>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
                   {g.items.map((c) => (
                     <div key={c.name} className="depth relative overflow-hidden rounded-card-sm bg-surface">
-                      <div className="h-20 border-b border-white/[0.06]" style={{ background: c.hex }} />
+                      <div className="h-20 border-b border-hairline" style={{ background: c.hex }} />
                       <div className="p-3.5 leading-tight">
                         <div className="text-[14px] font-medium">{c.name}</div>
                         <div className="mt-1 font-mono text-[12px] text-muted uppercase">{c.hex}</div>
@@ -415,7 +415,7 @@ export function StyleGuide() {
           </Block>
 
           <Block id="type" title="Type" usage={<>Inter Tight for display and numbers, Inter for everything else. Headings are tight (−3 to −4% tracking) and balanced; numbers use <code>tabular</code>.</>}>
-            <div className="depth relative flex flex-col divide-y divide-white/[0.06] rounded-card-sm bg-surface">
+            <div className="depth relative flex flex-col divide-y divide-hairline rounded-card-sm bg-surface">
               {typeScale.map((t) => (
                 <div key={t.name} className="grid gap-2 p-5 sm:grid-cols-[180px_1fr] sm:items-baseline sm:gap-6">
                   <div className="leading-tight">
@@ -479,11 +479,11 @@ export function StyleGuide() {
               <Reveal key="r" className="flex gap-3">
                 {[0, 1, 2].map((i) => (
                   <Reveal key={i} delay={i * 0.1}>
-                    <div className="grid size-16 place-items-center rounded-[16px] bg-white/[0.06] text-[13px] text-muted">{i + 1}</div>
+                    <div className="grid size-16 place-items-center rounded-[16px] bg-tint-strong text-[13px] text-muted">{i + 1}</div>
                   </Reveal>
                 ))}
               </Reveal>
-              <p className="text-[13px] text-muted">Fades and rises 18px once in view; stagger with <code className="rounded-[6px] bg-white/[0.06] px-1.5">delay</code>.</p>
+              <p className="text-[13px] text-muted">Fades and rises 18px once in view; stagger with <code className="rounded-[6px] bg-tint-strong px-1.5">delay</code>.</p>
             </Specimen>
           </Block>
 

@@ -50,7 +50,7 @@ export function PostCard({ post, cover, excerpt = false, className }: { post: Po
         <div className="mt-auto flex items-center pt-6 text-[13px] text-muted">
           {post.date} · {post.read} read
           <ArrowUpRight
-            className="ml-auto size-5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+            className="ml-auto size-5 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
             aria-hidden
           />
         </div>

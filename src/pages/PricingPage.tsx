@@ -55,7 +55,7 @@ export function PricingPage() {
         <Reveal>
           <Card
             padding="lg"
-            className="overflow-hidden bg-[radial-gradient(90%_120%_at_0%_0%,#2a2490_0%,#0d0b1a_50%,#050506_100%)] text-center sm:!py-16"
+            className="overflow-hidden bg-cta-panel text-center sm:!py-16"
           >
             <h2 className="mx-auto max-w-[640px] font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-balance sm:text-[48px]">
               {pricingPage.cta.title}
@@ -122,9 +122,9 @@ function Calculator() {
                   duration={0.5}
                   className="mt-1 block font-display text-[40px] font-semibold leading-none tracking-[-0.04em] tabular"
                 />
-                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-tint-strong">
                   <motion.div
-                    className="h-full rounded-full bg-white/25"
+                    className="h-full rounded-full bg-fg/25"
                     initial={false}
                     animate={{ width: `${Math.min(100, Math.max(4, (result.reach / 500000) * 100))}%` }}
                     transition={{ type: 'spring', stiffness: 180, damping: 28 }}
@@ -139,7 +139,7 @@ function Calculator() {
                   duration={0.5}
                   className="mt-1 block font-display text-[40px] font-semibold leading-none tracking-[-0.04em] text-violet-text tabular"
                 />
-                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-white/[0.06]">
+                <div className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-tint-strong">
                   <motion.div
                     className="h-full rounded-full bg-violet"
                     initial={false}
@@ -150,7 +150,7 @@ function Calculator() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-white/[0.05] p-4">
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-tint-strong p-4">
               <div>
                 <div className="text-[13px] text-muted">{labels.recommended}</div>
                 <div className="mt-1 flex items-center gap-2">
@@ -181,7 +181,7 @@ function Value({ v }: { v: string | boolean }) {
   const { included, notIncluded } = pricingPage.compare
   if (v === true)
     return (
-      <span className="inline-grid size-6 place-items-center rounded-full bg-violet round">
+      <span className="inline-grid size-6 place-items-center rounded-full bg-violet text-white round">
         <Check className="size-3.5" strokeWidth={3} aria-hidden />
         <span className="sr-only">{included}</span>
       </span>
@@ -214,7 +214,7 @@ function Compare({ yearly }: { yearly: boolean }) {
             <caption className="sr-only">{cmp.caption}</caption>
             <thead>
               <tr>
-                <th scope="col" className="sticky top-[68px] z-10 w-[34%] rounded-tl-card border-b border-white/[0.08] bg-surface px-5 pt-6 pb-5 align-bottom text-[13px] font-medium text-muted">
+                <th scope="col" className="sticky top-[68px] z-10 w-[34%] rounded-tl-card border-b border-hairline bg-surface px-5 pt-6 pb-5 align-bottom text-[13px] font-medium text-muted">
                   {cmp.feature}
                 </th>
                 {plans.map((p, i) => (
@@ -222,8 +222,8 @@ function Compare({ yearly }: { yearly: boolean }) {
                     key={p.id}
                     scope="col"
                     className={cx(
-                      'sticky top-[68px] z-10 border-b border-white/[0.08] bg-surface px-5 pt-6 pb-5 align-bottom font-normal',
-                      i === featuredIdx && 'bg-[#141129]',
+                      'sticky top-[68px] z-10 border-b border-hairline bg-surface px-5 pt-6 pb-5 align-bottom font-normal',
+                      i === featuredIdx && 'bg-feature-col',
                       i === plans.length - 1 && 'rounded-tr-card',
                     )}
                   >
@@ -255,15 +255,15 @@ function Compare({ yearly }: { yearly: boolean }) {
                   </tr>
                   {g.rows.map((r) => (
                     <tr key={r.label} className="group/row">
-                      <th scope="row" className="border-t border-white/[0.06] px-5 py-4 font-normal transition-colors group-hover/row:bg-white/[0.02]">
-                        <div className="text-white">{r.label}</div>
+                      <th scope="row" className="border-t border-hairline px-5 py-4 font-normal transition-colors group-hover/row:bg-tint">
+                        <div className="text-fg">{r.label}</div>
                         {r.hint ? <div className="mt-0.5 text-[13px] text-muted">{r.hint}</div> : null}
                       </th>
                       {r.values.map((v, i) => (
                         <td
                           key={i}
                           className={cx(
-                            'border-t border-white/[0.06] px-5 py-4 transition-colors group-hover/row:bg-white/[0.02]',
+                            'border-t border-hairline px-5 py-4 transition-colors group-hover/row:bg-tint',
                             i === featuredIdx && 'bg-violet/[0.06]',
                           )}
                         >
@@ -304,8 +304,8 @@ function Compare({ yearly }: { yearly: boolean }) {
               <h3 className="px-2 text-[12px] font-medium uppercase tracking-[0.08em] text-violet-text">{g.name}</h3>
               <dl className="mt-2">
                 {g.rows.map((r) => (
-                  <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-white/[0.06] px-2 py-3 text-[14px]">
-                    <dt className="text-white">{r.label}</dt>
+                  <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-hairline px-2 py-3 text-[14px]">
+                    <dt className="text-fg">{r.label}</dt>
                     <dd className="text-right">
                       <Value v={r.values[pickIdx]} />
                     </dd>

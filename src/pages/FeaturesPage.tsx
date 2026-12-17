@@ -46,7 +46,7 @@ function MockFrame({ label, children, className }: { label: string; children: Re
     <div role="group" aria-label={label} className="relative">
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(92_84_228/0.24),transparent)] blur-2xl round"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
       />
       <Card padding="none" className={cx('overflow-hidden p-4 sm:p-6', className)}>
         {children}
@@ -85,7 +85,7 @@ function SocialMock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -14, scale: 0.98 }}
             transition={{ duration: reduce ? 0 : 0.35, ease }}
-            className="mt-4 overflow-hidden rounded-[18px] bg-white/[0.04]"
+            className="mt-4 overflow-hidden rounded-[18px] bg-tint"
           >
             <div className="grid h-[170px] place-items-center px-4 text-center" style={{ background: `linear-gradient(150deg, ${post.color}, #14121c)` }}>
               <div>
@@ -106,7 +106,7 @@ function SocialMock() {
         <div className="mt-4 flex items-center justify-between gap-3">
           <div className="flex gap-1.5" aria-hidden>
             {posts.map((p, k) => (
-              <span key={p.tag} className={cx('h-1.5 rounded-full transition-all duration-300 round', k === i ? 'w-6 bg-violet' : 'w-1.5 bg-white/15')} />
+              <span key={p.tag} className={cx('h-1.5 rounded-full transition-all duration-300 round', k === i ? 'w-6 bg-violet' : 'w-1.5 bg-tint-hover')} />
             ))}
           </div>
           <Button size="sm" variant="outline" onClick={() => setI((n) => (n + 1) % posts.length)}>
@@ -139,10 +139,10 @@ function BrandMock() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08, ease }}
-              className="overflow-hidden rounded-[12px] border border-white/[0.08]"
+              className="overflow-hidden rounded-[12px] border border-hairline"
             >
               <div className="h-14" style={{ background: c.hex }} />
-              <div className="bg-white/[0.03] px-2 py-1.5 leading-tight">
+              <div className="bg-tint px-2 py-1.5 leading-tight">
                 <div className="truncate text-[12px] font-medium">{c.name}</div>
                 <div className="truncate text-[11px] text-muted tabular">{c.hex}</div>
               </div>
@@ -156,7 +156,7 @@ function BrandMock() {
           <div className="mt-0.5 text-[12px] tracking-[0.08em] text-ink-muted uppercase">{logoLine}</div>
         </div>
 
-        <div className="mt-4 rounded-[16px] bg-white/[0.04] p-4">
+        <div className="mt-4 rounded-[16px] bg-tint p-4">
           <div className="text-[12px] text-muted">{fontLabel}</div>
           <div className="mt-1 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em]">{fontSample}</div>
           <div className="mt-1 text-[13px] text-muted">Aa Bb Cc · 0123456789</div>
@@ -200,7 +200,7 @@ function AdsMock() {
                 initial={reduce ? false : { height: 0 }}
                 animate={{ height: inView || reduce ? `${(h / max) * 100}%` : 0 }}
                 transition={{ duration: 0.8, delay: 0.05 + i * 0.05, ease }}
-                className={cx('flex-1 rounded-t-[6px]', h === max ? 'bg-violet' : 'bg-white/[0.1]')}
+                className={cx('flex-1 rounded-t-[6px]', h === max ? 'bg-violet' : 'bg-tint-hover')}
               />
             ))}
           </div>
@@ -213,10 +213,10 @@ function AdsMock() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 border-t border-white/[0.06] pt-4">
+        <div className="mt-5 flex flex-col gap-2 border-t border-hairline pt-4">
           <div className="text-[12px] text-muted">{ui.ads.campaigns}</div>
           {campaigns.map((c) => (
-            <div key={c.name} className="flex items-center gap-3 rounded-[12px] bg-white/[0.04] px-3 py-2.5 text-[14px]">
+            <div key={c.name} className="flex items-center gap-3 rounded-[12px] bg-tint px-3 py-2.5 text-[14px]">
               <span className="font-medium">{c.name}</span>
               <Badge tone={c.tone} size="sm">
                 {c.status}
@@ -258,7 +258,7 @@ function PrintMock() {
           </Badge>
         </div>
 
-        <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+        <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-tint-hover">
           <motion.div
             className="h-full rounded-full bg-violet"
             initial={false}
@@ -271,7 +271,7 @@ function PrintMock() {
           {items.map((it, i) => {
             const done = i < ready
             return (
-              <li key={it.name} className={cx('flex items-center gap-3 rounded-[14px] px-3 py-3 transition-colors duration-300', done ? 'bg-white/[0.07]' : 'bg-white/[0.035]')}>
+              <li key={it.name} className={cx('flex items-center gap-3 rounded-[14px] px-3 py-3 transition-colors duration-300', done ? 'bg-tint-hover' : 'bg-tint')}>
                 <div className="leading-tight">
                   <div className="text-[14px] font-medium">{it.name}</div>
                   <div className="mt-0.5 text-[12px] text-muted">{it.size}</div>
@@ -288,8 +288,8 @@ function PrintMock() {
             )
           })}
         </ul>
-        <div className="mt-4 flex items-center gap-2 border-t border-white/[0.06] pt-4 text-[13px] text-muted">
-          <Check className="size-4 text-[#4ade80]" aria-hidden /> {packing}
+        <div className="mt-4 flex items-center gap-2 border-t border-hairline pt-4 text-[13px] text-muted">
+          <Check className="size-4 text-good" aria-hidden /> {packing}
         </div>
       </MockFrame>
     </div>
@@ -334,7 +334,7 @@ function SubNav() {
     <div className="sticky top-[84px] z-30 px-4">
       <nav
         aria-label={ui.subnav}
-        className="depth relative mx-auto w-max max-w-full overflow-x-auto rounded-full bg-black/75 p-1 backdrop-blur-xl round [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="depth relative mx-auto w-max max-w-full overflow-x-auto rounded-full bg-panel p-1 backdrop-blur-xl round [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex">
           {featuresPage.sections.map((s) => {
@@ -346,7 +346,7 @@ function SubNav() {
                   aria-current={on ? 'location' : undefined}
                   className={cx(
                     'relative flex h-10 items-center whitespace-nowrap rounded-full px-4 text-[14px] font-medium transition-colors round sm:px-5',
-                    on ? 'text-white' : 'text-muted hover:text-white',
+                    on ? 'text-white' : 'text-muted hover:text-fg',
                   )}
                 >
                   {on && (
@@ -396,14 +396,14 @@ export function FeaturesPage() {
                 <ul className="mt-8 flex flex-col gap-3 text-[15px]">
                   {s.points.map((p) => (
                     <li key={p} className="flex items-center gap-3 text-soft">
-                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-violet round">
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-violet text-white round">
                         <Check className="size-3" strokeWidth={3} aria-hidden />
                       </span>
                       {p}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-8 flex items-baseline gap-3 border-t border-white/[0.06] pt-6">
+                <div className="mt-8 flex items-baseline gap-3 border-t border-hairline pt-6">
                   <span className="font-display text-[40px] font-semibold leading-none tracking-[-0.04em]">{s.stat.value}</span>
                   <span className="text-[15px] text-muted">{s.stat.label}</span>
                 </div>

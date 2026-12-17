@@ -42,7 +42,7 @@ function FeaturedPost({ post }: { post: Post }) {
                 {post.date} · {post.read} read
               </div>
             </div>
-            <ArrowRight className="ml-auto size-5 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white" aria-hidden />
+            <ArrowRight className="ml-auto size-5 text-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg" aria-hidden />
           </div>
         </div>
       </Link>
@@ -147,7 +147,7 @@ export function BlogIndex() {
                       type="button"
                       onClick={() => setQuery('')}
                       aria-label="Clear search"
-                      className="grid size-10 place-items-center rounded-[10px] text-muted transition-colors hover:bg-white/[0.06] hover:text-white"
+                      className="grid size-10 place-items-center rounded-[10px] text-muted transition-colors hover:bg-tint-strong hover:text-fg"
                     >
                       <X className="size-4" aria-hidden />
                     </button>

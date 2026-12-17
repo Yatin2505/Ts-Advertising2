@@ -59,7 +59,7 @@ export const shadows = [
   { name: 'glow-primary', note: 'Primary button lift.', cls: 'bg-violet shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_30px_-12px_rgb(92_84_228/0.9)]' },
   { name: 'card-float', note: 'Dark card over the canvas.', cls: 'bg-raised shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.06)]' },
   { name: 'lilac-float', note: 'White card.', cls: 'bg-white shadow-[0_30px_70px_-30px_rgb(92_84_228/0.45)]' },
-  { name: 'featured', note: 'Brand edge for the featured plan.', cls: 'depth bg-[linear-gradient(180deg,#1a1650_0%,#0f0d1c_60%)] [--depth-edge:rgb(92_84_228/0.45)]' },
+  { name: 'featured', note: 'Brand edge for the featured plan.', cls: 'depth bg-featured [--depth-edge:rgb(92_84_228/0.45)]' },
 ]
 
 export const ease = {

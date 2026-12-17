@@ -26,7 +26,7 @@ export function Toggle({
       onClick={() => onChange(!checked)}
       className={cx(
         'relative inline-flex h-[26px] w-[46px] shrink-0 items-center rounded-full p-[3px] transition-colors duration-300 round before:absolute before:-inset-[8px] before:content-[""] disabled:cursor-not-allowed disabled:opacity-40',
-        checked ? 'bg-violet' : 'bg-white/[0.12]',
+        checked ? 'bg-violet' : 'bg-tint-hover',
         className,
       )}
     >

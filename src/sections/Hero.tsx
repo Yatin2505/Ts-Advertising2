@@ -14,7 +14,7 @@ export function Hero() {
       {/* soft brand bloom behind the hero */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[420px] h-[520px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(92_84_228/0.22),transparent)] blur-2xl round"
+        className="pointer-events-none absolute left-1/2 top-[420px] h-[520px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
       />
 
       <div className="relative mx-auto flex max-w-[1440px] flex-col items-center px-4 text-center">
@@ -22,7 +22,7 @@ export function Hero() {
           initial="hidden"
           animate="show"
           variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
-          className="flex flex-col items-center gap-x-[26px] gap-y-2 text-[15px] tracking-[-0.01em] text-[#c9c9cc] sm:flex-row sm:text-[17.5px]"
+          className="flex flex-col items-center gap-x-[26px] gap-y-2 text-[15px] tracking-[-0.01em] text-soft sm:flex-row sm:text-[17.5px]"
         >
           {hero.proof.map((p, i) => (
             <motion.li
@@ -33,7 +33,7 @@ export function Hero() {
               <CheckBadge />
               <span>
                 {p.text}
-                {p.strong ? <span className="text-white">{p.strong}</span> : null}
+                {p.strong ? <span className="text-fg">{p.strong}</span> : null}
                 {p.after}
               </span>
             </motion.li>

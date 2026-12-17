@@ -44,7 +44,7 @@ function Story() {
       <SectionHeading eyebrow={story.eyebrow} title={story.title} />
       <ol className="relative mx-auto mt-14 max-w-[760px]">
         {/* the rail draws itself in as the list scrolls into view */}
-        <div aria-hidden className="absolute bottom-2 left-[15px] top-2 w-[2px] overflow-hidden rounded-full bg-white/[0.08] sm:left-[119px]">
+        <div aria-hidden className="absolute bottom-2 left-[15px] top-2 w-[2px] overflow-hidden rounded-full bg-tint-hover sm:left-[119px]">
           <motion.div
             className="h-full w-full origin-top bg-[linear-gradient(to_bottom,var(--color-violet-text),var(--color-violet-soft))]"
             initial={{ scaleY: 0 }}
@@ -65,7 +65,7 @@ function Story() {
               <div className="font-display text-[15px] font-semibold tracking-[-0.01em] text-violet-text sm:pt-[3px] sm:text-right sm:text-[17px]">{m.year}</div>
               <span
                 aria-hidden
-                className="absolute left-[9px] top-[5px] size-[14px] rounded-full bg-black ring-[3px] ring-violet-text round sm:static sm:mx-auto sm:mt-[6px] sm:block"
+                className="absolute left-[9px] top-[5px] size-[14px] rounded-full bg-bg ring-[3px] ring-violet-text round sm:static sm:mx-auto sm:mt-[6px] sm:block"
               />
               <div className="mt-1 sm:mt-0">
                 <h3 className="font-display text-[20px] font-semibold tracking-[-0.025em]">{m.title}</h3>

@@ -104,7 +104,7 @@ export function ContactPage() {
                       initial={{ scale: 0, rotate: -40 }}
                       animate={{ scale: 1, rotate: 0 }}
                       transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.1 }}
-                      className="grid size-16 place-items-center rounded-full bg-up/15 text-[#4ade80] round"
+                      className="grid size-16 place-items-center rounded-full bg-up/15 text-good round"
                     >
                       <CheckCircle2 className="size-8" aria-hidden />
                     </motion.span>
@@ -164,7 +164,7 @@ export function ContactPage() {
                       hint={f.messageHint}
                       error={errorFor('message')}
                       labelAction={
-                        <span className={msgLen >= 20 ? 'text-[12px] text-[#4ade80] tabular' : 'text-[12px] text-muted tabular'} aria-hidden>
+                        <span className={msgLen >= 20 ? 'text-[12px] text-good tabular' : 'text-[12px] text-muted tabular'} aria-hidden>
                           {msgLen} / 2000
                         </span>
                       }
@@ -197,7 +197,7 @@ export function ContactPage() {
                       <div className="text-[15px] font-medium">{c.title}</div>
                       <div className="mt-1 truncate text-[14px] text-muted">{c.body}</div>
                     </div>
-                    <ArrowRight className="ml-auto size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden />
+                    <ArrowRight className="ml-auto size-4 shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-fg" aria-hidden />
                   </Link>
                 </Reveal>
               )

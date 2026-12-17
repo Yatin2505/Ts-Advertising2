@@ -15,7 +15,7 @@ export function Testimonials() {
         {testimonials.items.map((t, i) => (
           <Reveal key={t.name} delay={(i % 2) * 0.08}>
             <Card as="figure" interactive className="h-full">
-              <div className="flex gap-1 text-[#fbbf24]" role="img" aria-label="5 out of 5 stars">
+              <div className="flex gap-1 text-warn" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, k) => (
                   <Star key={k} className="size-4 fill-current" aria-hidden />
                 ))}

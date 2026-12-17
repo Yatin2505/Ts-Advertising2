@@ -22,9 +22,9 @@ export function IconChip({
         size === 'sm' && 'size-9 rounded-[10px] [&_svg]:size-4',
         size === 'md' && 'size-11 rounded-[13px] [&_svg]:size-5',
         size === 'lg' && 'size-14 rounded-[16px] [&_svg]:size-6',
-        tone === 'neutral' && 'bg-white/[0.05] text-white',
+        tone === 'neutral' && 'bg-tint-strong text-fg',
         tone === 'violet' && 'bg-violet/20 text-violet-text [--depth-edge:rgb(92_84_228/0.35)]',
-        tone === 'up' && 'bg-up/15 text-[#4ade80]',
+        tone === 'up' && 'bg-up/15 text-good',
         className,
       )}
     >

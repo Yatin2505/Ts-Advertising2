@@ -3,8 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      ;(function () {
+        try {
+          var t = localStorage.getItem('ts-theme')
+          if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+          document.documentElement.dataset.theme = t
+          document.documentElement.style.colorScheme = t
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.content = t === 'light' ? '#f6f5fb' : '#000000'
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
     <title>TS-ADVERTISING</title>
     <meta name="description" content="TS-ADVERTISING is an advertising agency. We help small businesses get seen with social media, design, ads and print." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

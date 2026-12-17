@@ -5,10 +5,10 @@ import { cx } from '../lib/cx'
 export type BadgeTone = 'neutral' | 'violet' | 'up' | 'down' | 'glass' | 'info'
 
 const tones: Record<BadgeTone, string> = {
-  neutral: 'bg-white/[0.08] text-soft',
+  neutral: 'bg-tint-hover text-soft',
   violet: 'bg-violet text-white',
-  up: 'bg-up/15 text-[#4ade80]',
-  down: 'bg-coin/15 text-[#ff8a6b]',
+  up: 'bg-up/15 text-good',
+  down: 'bg-coin/15 text-bad',
   glass: 'bg-black/55 text-white backdrop-blur',
   info: 'bg-[#bfe3ff] text-[#0b2a44]',
 }

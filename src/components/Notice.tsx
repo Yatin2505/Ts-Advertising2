@@ -5,9 +5,9 @@ import type { ReactNode } from 'react'
 import { cx } from '../lib/cx'
 
 const tones = {
-  info: { cls: 'bg-white/[0.04] text-soft [--depth-edge:rgb(255_255_255/0.12)]', icon: Info, iconCls: 'text-violet-text' },
-  success: { cls: 'bg-up/10 text-[#bbf7d0] [--depth-edge:rgb(74_222_128/0.3)]', icon: CheckCircle2, iconCls: 'text-[#4ade80]' },
-  error: { cls: 'bg-coin/10 text-[#ffd2c6] [--depth-edge:rgb(255_123_92/0.35)]', icon: AlertCircle, iconCls: 'text-[#ff8a6b]' },
+  info: { cls: 'bg-tint text-soft [--depth-edge:var(--color-hairline-strong)]', icon: Info, iconCls: 'text-violet-text' },
+  success: { cls: 'bg-up/10 text-success-text [--depth-edge:rgb(74_222_128/0.3)]', icon: CheckCircle2, iconCls: 'text-good' },
+  error: { cls: 'bg-coin/10 text-error-text [--depth-edge:rgb(255_123_92/0.35)]', icon: AlertCircle, iconCls: 'text-bad' },
 }
 
 /** Inline message box. `role` is status for info/success and alert for errors. */
@@ -33,7 +33,7 @@ export function Notice({
     >
       <Icon className={cx('mt-[3px] size-4 shrink-0', t.iconCls)} aria-hidden />
       <div>
-        {title ? <div className="font-medium text-white">{title}</div> : null}
+        {title ? <div className="font-medium text-fg">{title}</div> : null}
         {children}
       </div>
     </motion.div>

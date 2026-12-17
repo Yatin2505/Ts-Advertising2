@@ -91,7 +91,7 @@ export function Sheet({
             exit={{ x: side === 'right' ? '100%' : '-100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 38 }}
             className={cx(
-              'depth absolute inset-y-0 flex w-[min(400px,100%)] flex-col overflow-y-auto bg-[#0b0b0c] p-4 [--depth-highlight:transparent]',
+              'depth absolute inset-y-0 flex w-[min(400px,100%)] flex-col overflow-y-auto bg-surface p-4 [--depth-highlight:transparent]',
               side === 'right' ? 'right-0' : 'left-0',
               className,
             )}
@@ -103,7 +103,7 @@ export function Sheet({
               <button
                 type="button"
                 onClick={onClose}
-                className="grid size-11 place-items-center rounded-[12px] bg-[#1a1a1b] transition-colors hover:bg-[#252527]"
+                className="grid size-11 place-items-center rounded-[12px] bg-btn-dark text-white transition-colors hover:bg-btn-dark-hover"
                 aria-label="Close menu"
               >
                 <X className="size-5" aria-hidden />

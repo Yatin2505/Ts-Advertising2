@@ -13,7 +13,7 @@ import { cx } from '../lib/cx'
 */
 
 export const controlClass =
-  'w-full min-w-0 rounded-button bg-white/[0.06] px-4 text-[16px] text-white outline-none ring-1 ring-white/10 transition-[box-shadow,background-color] duration-200 placeholder:text-faint hover:ring-white/20 focus:bg-white/[0.08] focus:ring-2 focus:ring-violet-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-[#ff7b5c] aria-[invalid=true]:focus:ring-[#ff7b5c]'
+  'w-full min-w-0 rounded-button bg-tint-strong px-4 text-[16px] text-fg outline-none ring-1 ring-hairline-strong transition-[box-shadow,background-color] duration-200 placeholder:text-faint hover:ring-fg/20 focus:bg-tint-hover focus:ring-2 focus:ring-violet-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-[#ff7b5c] aria-[invalid=true]:focus:ring-[#ff7b5c]'
 
 export type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean }
 
@@ -62,7 +62,7 @@ export function Field({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="flex items-center gap-1.5 text-[13px] text-[#ff8a6b]"
+            className="flex items-center gap-1.5 text-[13px] text-bad"
           >
             <AlertCircle className="size-3.5 shrink-0" aria-hidden />
             {error}
@@ -93,7 +93,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
   return (
     <div className="relative">
-      <select ref={ref} className={cx(controlClass, 'h-[52px] cursor-pointer appearance-none pr-11 [&>option]:bg-[#141415]', className)} {...rest}>
+      <select ref={ref} className={cx(controlClass, 'h-[52px] cursor-pointer appearance-none pr-11 [&>option]:bg-surface', className)} {...rest}>
         {children}
       </select>
       <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
@@ -130,7 +130,7 @@ export function Checkbox({
             onChange={(e) => onChange(e.target.checked)}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `${id}-err` : undefined}
-            className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] bg-white/[0.06] ring-1 ring-white/20 transition-colors checked:bg-violet checked:ring-violet group-hover:ring-white/35 aria-[invalid=true]:ring-[#ff7b5c] disabled:cursor-not-allowed"
+            className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[6px] bg-tint-strong ring-1 ring-fg/20 transition-colors checked:bg-violet checked:ring-violet group-hover:ring-fg/35 aria-[invalid=true]:ring-[#ff7b5c] disabled:cursor-not-allowed"
           />
           <motion.span initial={false} animate={{ scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }} transition={{ type: 'spring', stiffness: 500, damping: 26 }} className="pointer-events-none relative">
             <Check className="size-3.5 text-white" strokeWidth={3} aria-hidden />
@@ -139,7 +139,7 @@ export function Checkbox({
         <span className="leading-snug">{children}</span>
       </label>
       {error ? (
-        <p id={`${id}-err`} className="ml-8 flex items-center gap-1.5 text-[13px] text-[#ff8a6b]">
+        <p id={`${id}-err`} className="ml-8 flex items-center gap-1.5 text-[13px] text-bad">
           <AlertCircle className="size-3.5" aria-hidden />
           {error}
         </p>

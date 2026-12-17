@@ -23,8 +23,8 @@ export function scorePassword(pw: string): Strength {
   return { score: score as Strength['score'], label: pw ? labels[score] : 'Enter a password', checks }
 }
 
-const colors = ['bg-white/10', 'bg-[#ff7b5c]', 'bg-[#fbbf24]', 'bg-violet-text', 'bg-[#4ade80]']
-const text = ['text-faint', 'text-[#ff8a6b]', 'text-[#fbbf24]', 'text-violet-text', 'text-[#4ade80]']
+const colors = ['bg-tint-hover', 'bg-[#ff7b5c]', 'bg-[#fbbf24]', 'bg-violet-text', 'bg-[#4ade80]']
+const text = ['text-faint', 'text-bad', 'text-warn', 'text-violet-text', 'text-good']
 
 /** Four-segment meter plus a checklist; announces the label politely. */
 export function PasswordStrength({ password, className }: { password: string; className?: string }) {
@@ -34,7 +34,7 @@ export function PasswordStrength({ password, className }: { password: string; cl
       <div className="flex items-center gap-3">
         <div className="flex flex-1 gap-1.5" aria-hidden>
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
+            <div key={n} className="h-1.5 flex-1 overflow-hidden rounded-full bg-tint-hover">
               <motion.div
                 className={cx('h-full rounded-full', colors[s.score])}
                 initial={false}
@@ -51,7 +51,7 @@ export function PasswordStrength({ password, className }: { password: string; cl
       <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-[13px] sm:grid-cols-2">
         {s.checks.map((c) => (
           <li key={c.label} className={cx('flex items-center gap-2 transition-colors', c.ok ? 'text-soft' : 'text-faint')}>
-            <span className={cx('grid size-4 place-items-center rounded-full transition-colors round', c.ok ? 'bg-up text-white' : 'bg-white/[0.08]')}>
+            <span className={cx('grid size-4 place-items-center rounded-full transition-colors round', c.ok ? 'bg-up text-white' : 'bg-tint-hover')}>
               {c.ok ? <Check className="size-2.5" strokeWidth={3.5} aria-hidden /> : <Minus className="size-2.5" aria-hidden />}
             </span>
             {c.label}

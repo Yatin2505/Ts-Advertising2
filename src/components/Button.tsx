@@ -13,10 +13,10 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary:
     'bg-violet text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_30px_-12px_rgb(92_84_228/0.9)] hover:bg-violet-hover hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_14px_40px_-10px_rgb(106_98_245/0.9)]',
-  dark: 'bg-[#1a1a1b] text-white hover:bg-[#252527]',
-  ghost: 'text-[#8b8b90] hover:text-white',
+  dark: 'bg-btn-dark text-white hover:bg-btn-dark-hover',
+  ghost: 'text-muted hover:text-fg',
   light: 'bg-white text-ink hover:bg-[#ececf1]',
-  outline: 'depth bg-white/[0.03] text-white hover:bg-white/[0.07]',
+  outline: 'depth bg-tint text-fg hover:bg-tint-hover',
 }
 
 const sizes: Record<ButtonSize, string> = {

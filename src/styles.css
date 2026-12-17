@@ -31,6 +31,22 @@
   --color-up-soft: #d9f7e3;
   --color-coin: #ff5a36;
 
+  /* Surfaces and tints that flip with the theme. */
+  --color-tint: rgb(255 255 255 / 0.04);
+  --color-tint-strong: rgb(255 255 255 / 0.07);
+  --color-tint-hover: rgb(255 255 255 / 0.11);
+  --color-hairline: rgb(255 255 255 / 0.07);
+  --color-hairline-strong: rgb(255 255 255 / 0.12);
+  --color-panel: rgb(0 0 0 / 0.7);
+  --color-btn-dark: #1a1a1b;
+  --color-btn-dark-hover: #252527;
+  --color-feature-col: #141129;
+  --color-good: #4ade80;
+  --color-bad: #ff8a6b;
+  --color-warn: #fbbf24;
+  --color-success-text: #bbf7d0;
+  --color-error-text: #ffd2c6;
+
   --radius-control: 14px;
   --radius-button: 10px;
   --radius-card: 26px;
@@ -68,6 +84,56 @@
     0% { box-shadow: 0 0 0 0 rgb(22 163 74 / 0.5); }
     100% { box-shadow: 0 0 0 8px rgb(22 163 74 / 0); }
   }
+}
+
+:root {
+  --gradient-featured: linear-gradient(180deg, #1a1650 0%, #0f0d1c 60%);
+  --gradient-cta: radial-gradient(90% 120% at 0% 0%, #2a2490 0%, #100e2a 52%, #050506 100%);
+  --color-dots: rgb(255 255 255 / 0.07);
+  --color-bloom: rgb(92 84 228 / 0.22);
+  --color-highlight: rgb(255 255 255 / 0.08);
+}
+
+/*
+  Light theme. Same tokens, remapped: soft cool lilac-white canvas, white
+  cards, near-black ink text, the brand violet deepened for contrast on light.
+  Set on <html data-theme="light"> by src/lib/theme.ts.
+*/
+html[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0eff8;
+  --color-raised: #e8e6f3;
+  --color-line: rgb(23 20 60 / 0.08);
+  --color-line-strong: rgb(23 20 60 / 0.14);
+  --color-fg: #15131f;
+  --color-soft: #3c3950;
+  --color-muted: #5b5873;
+  --color-faint: #6b6884;
+  --color-violet-hover: #4d45d6;
+  --color-violet-text: #473fd0;
+  --color-violet-soft: #6b63d9;
+  --color-lilac: #eceaff;
+  --color-tint: rgb(23 20 60 / 0.035);
+  --color-tint-strong: rgb(23 20 60 / 0.065);
+  --color-tint-hover: rgb(23 20 60 / 0.11);
+  --color-hairline: rgb(23 20 60 / 0.085);
+  --color-hairline-strong: rgb(23 20 60 / 0.15);
+  --color-panel: rgb(255 255 255 / 0.82);
+  --color-btn-dark: #1b1926;
+  --color-btn-dark-hover: #2e2b3d;
+  --color-feature-col: #efedff;
+  --color-good: #15803d;
+  --color-bad: #c2410c;
+  --color-warn: #b45309;
+  --color-success-text: #166534;
+  --color-error-text: #9a3412;
+  --gradient-featured: linear-gradient(180deg, #eceaff 0%, #ffffff 70%);
+  --gradient-cta: radial-gradient(90% 120% at 0% 0%, #dcd8ff 0%, #efedff 52%, #ffffff 100%);
+  --color-dots: rgb(23 20 60 / 0.1);
+  --color-bloom: rgb(92 84 228 / 0.12);
+  --color-highlight: rgb(255 255 255 / 0);
 }
 
 @layer base {
@@ -139,7 +205,7 @@
     pointer-events: none;
     box-shadow:
       inset 0 0 0 1px var(--depth-edge, var(--color-line-strong)),
-      inset 0 1px 0 var(--depth-highlight, rgb(255 255 255 / 0.08));
+      inset 0 1px 0 var(--depth-highlight, var(--color-highlight));
     transition: box-shadow 0.25s;
   }
 }
@@ -163,9 +229,17 @@
   backface-visibility: hidden;
 }
 
+/* Themed gradient panels (featured plan card, CTA banner). */
+.bg-featured {
+  background-image: var(--gradient-featured);
+}
+.bg-cta-panel {
+  background-image: var(--gradient-cta);
+}
+
 /* Fine dotted backdrop used behind a few sections. */
 @utility dots {
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(var(--color-dots) 1px, transparent 1px);
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, #000 20%, transparent 100%);
 }
@@ -175,7 +249,7 @@
   appearance: none;
   height: 6px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--color-violet) var(--fill, 50%), rgb(255 255 255 / 0.1) var(--fill, 50%));
+  background: linear-gradient(to right, var(--color-violet) var(--fill, 50%), var(--color-tint-hover) var(--fill, 50%));
   cursor: pointer;
 }
 .range::-webkit-slider-thumb {
@@ -184,7 +258,7 @@
   height: 20px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 4px rgb(92 84 228 / 0.35), 0 2px 8px rgb(0 0 0 / 0.4);
+  box-shadow: 0 0 0 4px rgb(92 84 228 / 0.35), 0 2px 8px rgb(0 0 0 / 0.25);
   transition: transform 0.15s;
 }
 .range:active::-webkit-slider-thumb {

@@ -32,7 +32,7 @@ export function PageHeader({
       <div aria-hidden className="dots pointer-events-none absolute inset-0" />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[40px] h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(92_84_228/0.18),transparent)] blur-2xl round"
+        className="pointer-events-none absolute left-1/2 top-[40px] h-[420px] w-[820px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
       />
       <Container className={cx('relative flex flex-col gap-6', align === 'center' ? 'items-center text-center' : 'items-start')}>
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}>

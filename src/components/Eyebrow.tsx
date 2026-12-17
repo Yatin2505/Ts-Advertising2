@@ -6,7 +6,7 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
   return (
     <span
       className={cx(
-        'depth relative inline-flex items-center gap-2 rounded-full bg-white/[0.03] px-3.5 py-1.5 text-[13px] font-medium text-soft round',
+        'depth relative inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1.5 text-[13px] font-medium text-soft round',
         className,
       )}
     >
