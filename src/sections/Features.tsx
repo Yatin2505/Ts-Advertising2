@@ -1,0 +1,61 @@
+import { ArrowRight, Megaphone, Palette, Printer, Search, Share2, Video } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+import { Button } from '../components/Button'
+import { Card } from '../components/Card'
+import { Container } from '../components/Container'
+import { CountUp } from '../components/CountUp'
+import { IconChip } from '../components/IconChip'
+import { Reveal } from '../components/Reveal'
+import { SectionHeading } from '../components/SectionHeading'
+import { features } from '../content'
+
+const icons: Record<string, ReactNode> = {
+  share: <Share2 />,
+  palette: <Palette />,
+  megaphone: <Megaphone />,
+  printer: <Printer />,
+  video: <Video />,
+  search: <Search />,
+}
+
+export function Features() {
+  return (
+    <section id="services" className="relative py-20 sm:py-28">
+      <Container>
+        <SectionHeading eyebrow={features.eyebrow} title={features.title} body={features.body} />
+
+        <Reveal className="mx-auto mt-14 grid max-w-[880px] grid-cols-1 gap-6 sm:grid-cols-3">
+          {features.stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <CountUp
+                value={s.value}
+                suffix={s.suffix}
+                className="font-display text-[44px] font-semibold tracking-[-0.04em] tabular"
+              />
+              <div className="mt-1 text-[14px] text-muted">{s.label}</div>
+            </div>
+          ))}
+        </Reveal>
+
+        <div className="mx-auto mt-16 grid max-w-[1120px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.services.map((s, i) => (
+            <Reveal key={s.title} delay={(i % 3) * 0.07} className="h-full">
+              <Card interactive className="flex h-full flex-col">
+                <IconChip tone={i === 0 ? 'violet' : 'neutral'}>{icons[s.icon] ?? <Share2 />}</IconChip>
+                <h3 className="mt-6 font-display text-[22px] font-semibold tracking-[-0.03em]">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">{s.body}</p>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-10 flex justify-center">
+          <Button href="/services" variant="outline" size="sm">
+            See all services <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-1" aria-hidden />
+          </Button>
+        </Reveal>
+      </Container>
+    </section>
+  )
+}

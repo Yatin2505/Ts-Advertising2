@@ -1,0 +1,21 @@
+import { cx } from '../lib/cx'
+import { Link } from '../lib/router'
+
+// The TS-ADVERTISING logo, drawn from the company image on a white tile.
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <span className={cx('grid size-10 shrink-0 place-items-center rounded-[11px] bg-white p-[5px]', className)}>
+      <img src="/ts-advertising-mark.png" alt="" className="h-full w-full object-contain" aria-hidden />
+    </span>
+  )
+}
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <Link href="/" className={cx('group inline-flex min-h-[44px] items-center', className)} aria-label="TS-ADVERTISING home">
+      <span className="inline-flex h-11 items-center overflow-hidden rounded-[12px] bg-white px-[10px] shadow-[0_6px_20px_-8px_rgb(92_84_228/0.7)] transition-transform duration-300 group-hover:scale-[1.03]">
+        <img src="/ts-advertising-logo.png" alt="TS-ADVERTISING" className="h-[30px] w-auto object-contain" />
+      </span>
+    </Link>
+  )
+}
