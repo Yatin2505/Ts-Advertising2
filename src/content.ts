@@ -30,11 +30,20 @@ export const nav = {
 }
 
 export const hero = {
+  badge: 'Digital agency in India',
+  title: 'We build brands that',
+  accent: 'grow online',
+  body: 'TS-ADVERTISING builds websites, apps and software. We bring you customers with reels, daily posts, Meta ads and Google ads. One team does it all.',
   proof: [
-    { text: 'Websites, apps and digital marketing under one roof' },
-    { text: 'Trusted by ', strong: '150+', after: ' local businesses.' },
+    { value: '150+', label: 'happy clients' },
+    { value: '600+', label: 'projects delivered' },
+    { value: '12', label: 'years in business' },
   ],
-  title: 'We help your business stand out',
+  showcase: [
+    { tag: 'Websites', title: 'Fast sites that bring leads', image: '/images/website.jpg', alt: 'A workspace with a website shown on a desktop screen, tablet and phone' },
+    { tag: 'Digital marketing', title: 'Reels, posts and ads', image: '/images/marketing.jpg', alt: 'A team planning a digital marketing campaign with sticky notes on a wall' },
+    { tag: 'Apps & software', title: 'Apps built for you', image: '/images/app.jpg', alt: 'A hand holding a phone that shows a clean mobile app screen' },
+  ],
   primary: { label: 'Get a free quote', href: '/contact' },
   secondary: { label: 'See our services', href: '/services' },
   // Art used on the login and style guide screens.
@@ -55,7 +64,6 @@ export const hero = {
     suffix: '',
     decimals: 0,
   },
-  badge: 'Advertising Agency',
 }
 
 export const logos = ['Sunrise Cafe', 'City Dental', 'Glow Salon', 'Metro Gym', 'Green Mart', 'Blue Wave Travel', 'Rustic Bakery', 'Elite Motors']
