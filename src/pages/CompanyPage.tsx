@@ -208,6 +208,17 @@ export function CompanyPage() {
         </Button>
       </PageHeader>
       <Stats />
+      <Reveal className="mx-auto mt-14 max-w-[1120px] px-4">
+        <Card padding="none" className="overflow-hidden p-2">
+          <img
+            src="/images/team.jpg"
+            alt="The TS-ADVERTISING team working together in a bright studio"
+            loading="lazy"
+            decoding="async"
+            className="aspect-[16/9] w-full rounded-[20px] object-cover"
+          />
+        </Card>
+      </Reveal>
       <Story />
       <Values />
       <Team />

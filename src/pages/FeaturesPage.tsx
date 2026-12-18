@@ -1,12 +1,9 @@
-import { AnimatePresence, motion, useInView } from 'motion/react'
-import { ArrowRight, Check, Heart, Printer, RotateCcw } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode, RefObject } from 'react'
+import { motion } from 'motion/react'
+import { ArrowRight, Check } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
-import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { CountUp } from '../components/CountUp'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
@@ -14,293 +11,33 @@ import { SectionHeading } from '../components/SectionHeading'
 import { featuresPage } from '../content'
 import { cx } from '../lib/cx'
 import { Link, useLocation } from '../lib/router'
-import { useReducedMotion } from '../lib/useReducedMotion'
 
-const { mocks, ui } = featuresPage
-const ease = [0.22, 1, 0.36, 1] as const
+const { ui } = featuresPage
 
 /* ------------------------------------------------------------------ */
-/* helpers                                                             */
+/* Image preview                                                       */
 /* ------------------------------------------------------------------ */
 
-// A preview is "live" (looping) only while on screen and when motion is allowed.
-function useLive(ref: RefObject<Element | null>) {
-  const inView = useInView(ref, { amount: 0.35 })
-  const reduce = useReducedMotion() ?? false
-  return { inView, reduce, live: inView && !reduce }
-}
-
-function useTicker(active: boolean, ms: number, onTick: () => void) {
-  const cb = useRef(onTick)
-  cb.current = onTick
-  useEffect(() => {
-    if (!active) return
-    const t = window.setInterval(() => cb.current(), ms)
-    return () => window.clearInterval(t)
-  }, [active, ms])
-}
-
-/** Frame around every preview: a surface card with a soft brand bloom. */
-function MockFrame({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+function ImagePreview({ src, alt, label }: { src: string; alt: string; label: string }) {
   return (
     <div role="group" aria-label={label} className="relative">
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
       />
-      <Card padding="none" className={cx('overflow-hidden p-4 sm:p-6', className)}>
-        {children}
+      <Card padding="none" className="group overflow-hidden p-2">
+        <div className="overflow-hidden rounded-[20px]">
+          <img
+            src={src}
+            alt={alt}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[3/2] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+          />
+        </div>
       </Card>
     </div>
   )
-}
-
-/* ------------------------------------------------------------------ */
-/* Social preview: posts go live one by one                            */
-/* ------------------------------------------------------------------ */
-
-function SocialMock() {
-  const root = useRef<HTMLDivElement>(null)
-  const { live, reduce } = useLive(root)
-  const { posts, live: liveLabel, likes } = mocks.social
-  const [i, setI] = useState(0)
-  useTicker(live, 2200, () => setI((n) => (n + 1) % posts.length))
-  const post = posts[i]
-
-  return (
-    <div ref={root}>
-      <MockFrame label={ui.social.label}>
-        <div className="flex items-center gap-2 text-[13px] text-muted">
-          <span className="size-2 rounded-full bg-[#4ade80] round" aria-hidden />
-          {ui.social.published}
-          <Badge tone="violet" size="sm" className="ml-auto">
-            {posts.length} posts this week
-          </Badge>
-        </div>
-
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -14, scale: 0.98 }}
-            transition={{ duration: reduce ? 0 : 0.35, ease }}
-            className="mt-4 overflow-hidden rounded-[18px] bg-tint"
-          >
-            <div className="grid h-[170px] place-items-center px-4 text-center" style={{ background: `linear-gradient(150deg, ${post.color}, #14121c)` }}>
-              <div>
-                <Badge tone="glass" size="sm">
-                  {post.tag}
-                </Badge>
-                <div className="mt-3 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em] text-white text-balance">{post.title}</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-3 text-[13px] text-muted">
-              <Heart className="size-4" aria-hidden />
-              <span className="tabular">1.2k {likes}</span>
-              <span className="ml-auto">{liveLabel}</span>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="flex gap-1.5" aria-hidden>
-            {posts.map((p, k) => (
-              <span key={p.tag} className={cx('h-1.5 rounded-full transition-all duration-300 round', k === i ? 'w-6 bg-violet' : 'w-1.5 bg-tint-hover')} />
-            ))}
-          </div>
-          <Button size="sm" variant="outline" onClick={() => setI((n) => (n + 1) % posts.length)}>
-            <RotateCcw className="size-4" aria-hidden /> {ui.social.next}
-          </Button>
-        </div>
-      </MockFrame>
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Brand preview: palette and logo lockup                              */
-/* ------------------------------------------------------------------ */
-
-function BrandMock() {
-  const root = useRef<HTMLDivElement>(null)
-  const { reduce } = useLive(root)
-  const { colors, logoText, logoLine, fontLabel, fontSample } = mocks.brand
-
-  return (
-    <div ref={root}>
-      <MockFrame label={ui.brand.label}>
-        <div className="text-[13px] text-muted">{ui.brand.palette}</div>
-        <div className="mt-3 grid grid-cols-4 gap-2">
-          {colors.map((c, i) => (
-            <motion.div
-              key={c.name}
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease }}
-              className="overflow-hidden rounded-[12px] border border-hairline"
-            >
-              <div className="h-14" style={{ background: c.hex }} />
-              <div className="bg-tint px-2 py-1.5 leading-tight">
-                <div className="truncate text-[12px] font-medium">{c.name}</div>
-                <div className="truncate text-[11px] text-muted tabular">{c.hex}</div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="mt-4 grid place-items-center rounded-[18px] bg-white px-5 py-7 text-center text-ink">
-          <img src="/ts-advertising-mark.png" alt="" className="h-12 w-auto object-contain" aria-hidden />
-          <div className="mt-2 font-display text-[22px] font-semibold tracking-[-0.02em]">{logoText}</div>
-          <div className="mt-0.5 text-[12px] tracking-[0.08em] text-ink-muted uppercase">{logoLine}</div>
-        </div>
-
-        <div className="mt-4 rounded-[16px] bg-tint p-4">
-          <div className="text-[12px] text-muted">{fontLabel}</div>
-          <div className="mt-1 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em]">{fontSample}</div>
-          <div className="mt-1 text-[13px] text-muted">Aa Bb Cc · 0123456789</div>
-        </div>
-      </MockFrame>
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Ads preview: lead bars and campaign list                            */
-/* ------------------------------------------------------------------ */
-
-function AdsMock() {
-  const root = useRef<HTMLDivElement>(null)
-  const { inView, reduce } = useLive(root)
-  const { title, days, bars, campaigns } = mocks.ads
-  const max = Math.max(...bars)
-  const total = campaigns.reduce((s, c) => s + c.leads, 0)
-
-  return (
-    <div ref={root}>
-      <MockFrame label={ui.ads.label}>
-        <div className="flex items-start justify-between gap-4">
-          <div className="leading-tight">
-            <div className="text-[13px] text-muted">{ui.ads.total}</div>
-            <CountUp value={total} duration={1.2} className="mt-1 block font-display text-[34px] font-semibold tracking-[-0.03em] tabular" />
-            <div className="mt-1 text-[12px] text-muted">leads this month</div>
-          </div>
-          <Badge tone="up" size="sm">
-            +38%
-          </Badge>
-        </div>
-
-        <div className="mt-5">
-          <div className="text-[12px] text-muted">{title}</div>
-          <div className="mt-2 flex h-[120px] items-end gap-[6px]" aria-hidden>
-            {bars.map((h, i) => (
-              <motion.div
-                key={i}
-                initial={reduce ? false : { height: 0 }}
-                animate={{ height: inView || reduce ? `${(h / max) * 100}%` : 0 }}
-                transition={{ duration: 0.8, delay: 0.05 + i * 0.05, ease }}
-                className={cx('flex-1 rounded-t-[6px]', h === max ? 'bg-violet' : 'bg-tint-hover')}
-              />
-            ))}
-          </div>
-          <div className="mt-1.5 flex gap-[6px] text-[11px] text-muted" aria-hidden>
-            {days.map((d, i) => (
-              <span key={i} className="flex-1 text-center">
-                {d}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-5 flex flex-col gap-2 border-t border-hairline pt-4">
-          <div className="text-[12px] text-muted">{ui.ads.campaigns}</div>
-          {campaigns.map((c) => (
-            <div key={c.name} className="flex items-center gap-3 rounded-[12px] bg-tint px-3 py-2.5 text-[14px]">
-              <span className="font-medium">{c.name}</span>
-              <Badge tone={c.tone} size="sm">
-                {c.status}
-              </Badge>
-              <span className="ml-auto text-muted tabular">{c.leads} leads</span>
-            </div>
-          ))}
-        </div>
-      </MockFrame>
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Print preview: orders move from printing to ready                   */
-/* ------------------------------------------------------------------ */
-
-function PrintMock() {
-  const root = useRef<HTMLDivElement>(null)
-  const { live, reduce } = useLive(root)
-  const { items, order, packing } = mocks.print
-  const [step, setStep] = useState(0)
-  useTicker(live && step < items.length, 1300, () => setStep((s) => Math.min(items.length, s + 1)))
-  const ready = reduce ? items.length : Math.min(step, items.length)
-
-  return (
-    <div ref={root}>
-      <MockFrame label={ui.print.label}>
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-violet/20 text-violet-text">
-            <Printer className="size-5" aria-hidden />
-          </span>
-          <div className="leading-tight">
-            <div className="text-[13px] text-muted">{order}</div>
-            <div className="mt-0.5 text-[16px] font-medium">#TS-2041</div>
-          </div>
-          <Badge tone={ready === items.length ? 'up' : 'info'} className="ml-auto">
-            {ready}/{items.length} {ui.print.ready.toLowerCase()}
-          </Badge>
-        </div>
-
-        <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-tint-hover">
-          <motion.div
-            className="h-full rounded-full bg-violet"
-            initial={false}
-            animate={{ width: `${(ready / items.length) * 100}%` }}
-            transition={{ duration: reduce ? 0 : 0.5, ease }}
-          />
-        </div>
-
-        <ul className="mt-5 flex flex-col gap-2">
-          {items.map((it, i) => {
-            const done = i < ready
-            return (
-              <li key={it.name} className={cx('flex items-center gap-3 rounded-[14px] px-3 py-3 transition-colors duration-300', done ? 'bg-tint-hover' : 'bg-tint')}>
-                <div className="leading-tight">
-                  <div className="text-[14px] font-medium">{it.name}</div>
-                  <div className="mt-0.5 text-[12px] text-muted">{it.size}</div>
-                </div>
-                <Badge
-                  tone={done ? 'up' : 'info'}
-                  size="sm"
-                  className="ml-auto"
-                  icon={done ? <Check className="size-3" strokeWidth={3} aria-hidden /> : undefined}
-                >
-                  {done ? it.status : ui.print.printing}
-                </Badge>
-              </li>
-            )
-          })}
-        </ul>
-        <div className="mt-4 flex items-center gap-2 border-t border-hairline pt-4 text-[13px] text-muted">
-          <Check className="size-4 text-good" aria-hidden /> {packing}
-        </div>
-      </MockFrame>
-    </div>
-  )
-}
-
-const mockFor: Record<string, () => ReactNode> = {
-  social: () => <SocialMock />,
-  brand: () => <BrandMock />,
-  ads: () => <AdsMock />,
-  print: () => <PrintMock />,
 }
 
 /* ------------------------------------------------------------------ */
@@ -409,8 +146,8 @@ export function FeaturesPage() {
                 </div>
               </Reveal>
             </div>
-            <Reveal delay={0.12} className={cx('mx-auto w-full max-w-[520px]', i % 2 === 1 && 'lg:order-1')}>
-              {mockFor[s.id]?.()}
+            <Reveal delay={0.12} className={cx('mx-auto w-full max-w-[560px]', i % 2 === 1 && 'lg:order-1')}>
+              <ImagePreview src={s.image} alt={s.alt} label={`${s.label} preview`} />
             </Reveal>
           </div>
         </Section>
