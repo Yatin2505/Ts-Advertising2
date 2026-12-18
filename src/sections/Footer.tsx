@@ -34,12 +34,6 @@ export function Footer() {
           <span className="max-w-[640px] sm:text-right">{footer.legal}</span>
         </div>
       </Container>
-      {/* Giant watermark. SVG text so it scales with the viewport and is not read as body copy. */}
-      <svg aria-hidden viewBox="0 0 1000 250" className="pointer-events-none mt-10 block w-full select-none">
-        <text x="500" y="205" textAnchor="middle" fontFamily="'Inter Tight', Inter, sans-serif" fontWeight="700" fontSize="260" letterSpacing="-8" fill="currentColor" className="text-fg opacity-[0.05]">
-          TS-ADVERTISING
-        </text>
-      </svg>
     </footer>
   )
 }
