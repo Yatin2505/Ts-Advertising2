@@ -24,7 +24,7 @@ export function NotFound() {
             className="mx-2 sm:mx-4"
           >
             <div className="animate-float grid size-[92px] place-items-center rounded-[24px] bg-white p-4 shadow-[0_30px_70px_-24px_rgb(92_84_228/0.8)] sm:size-[150px] sm:rounded-[36px] sm:p-6">
-              <img src="/ts-advertising-mark.png" alt="" className="h-full w-full object-contain" />
+              <img src="/ts-advertising-logo.png" alt="TS-ADVERTISING" className="h-full w-full object-contain" />
             </div>
           </motion.div>
           <motion.span initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.1, ease }}>

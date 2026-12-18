@@ -31,4 +31,4 @@ bun run typecheck  # check types
 - `src/content.ts` holds every text, number, price and link.
 - `src/sections/*` are the home page sections. `src/pages/*` are the other pages.
 - `src/styles.css` holds the colour and motion tokens. The brand colour comes from the logo (`#5c54e4`).
-- `public/ts-advertising-logo.png` and `public/ts-advertising-mark.png` are the logo images.
+- `public/ts-advertising-logo.png` (full logo), `public/ts-advertising-lockup.png` (top bar logo), `public/ts-advertising-mark.png` (mark only) and `public/favicon.png` are made from the company logo file.
