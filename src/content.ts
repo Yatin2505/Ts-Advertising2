@@ -42,8 +42,6 @@ export const hero = {
     { icon: 'layers', label: 'Real business growth' },
   ],
   visual: {
-    metric: '+312%',
-    metricLabel: 'Growth',
     cards: [
       { label: 'Meta Ads', icon: 'megaphone' },
       { label: 'Google Ads', icon: 'search' },
