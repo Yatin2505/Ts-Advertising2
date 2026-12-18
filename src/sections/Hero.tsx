@@ -5,10 +5,16 @@ import { AdsCard, ReachCard, SocialCard } from '../components/AdCards'
 import { Button } from '../components/Button'
 import { CheckBadge } from '../components/CheckBadge'
 import { hero } from '../content'
+import { useIntroStarted } from '../lib/intro'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export function Hero() {
+  // Starts at once on a normal visit; on the first load the intro cover
+  // releases it at 80% of the opening motion, so the headline rises in
+  // while the aperture is still opening.
+  const started = useIntroStarted()
+
   return (
     <section id="top" className="relative overflow-hidden pt-[140px] pb-4 lg:pt-[176px]">
       {/* soft brand bloom behind the hero */}
@@ -20,8 +26,8 @@ export function Hero() {
       <div className="relative mx-auto flex max-w-[1440px] flex-col items-center px-4 text-center">
         <motion.ul
           initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
+          animate={started ? 'show' : 'hidden'}
+          variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.02 } } }}
           className="flex flex-col items-center gap-x-[26px] gap-y-2 text-[15px] tracking-[-0.01em] text-soft sm:flex-row sm:text-[17.5px]"
         >
           {hero.proof.map((p, i) => (
@@ -46,8 +52,8 @@ export function Hero() {
               <motion.span
                 className="inline-block"
                 initial={{ y: '105%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.25 + i * 0.08, ease }}
+                animate={started ? { y: 0 } : { y: '105%' }}
+                transition={{ duration: 0.9, delay: i * 0.07, ease }}
               >
                 {word}
                 {i < words.length - 1 ? '\u00A0' : ''}
@@ -58,8 +64,8 @@ export function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55, ease }}
+          animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.7, delay: 0.22, ease }}
           className="mt-[34px] flex flex-wrap items-center justify-center gap-x-[24px] gap-y-3 lg:mt-[38px]"
         >
           <Button href={hero.primary.href} size="lg" className="!px-[24px]">
@@ -76,8 +82,8 @@ export function Hero() {
       <div className="relative mx-auto mt-[54px] grid w-full max-w-[1060px] items-center gap-4 px-4 sm:grid-cols-3 lg:mt-[64px]">
         <motion.div
           initial={{ opacity: 0, y: 40, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 1.1, delay: 0.6, ease }}
+          animate={started ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: 40, rotate: -3 }}
+          transition={{ duration: 1, delay: 0.26, ease }}
           className="sm:-rotate-2"
         >
           <div className="animate-float">
@@ -86,8 +92,8 @@ export function Hero() {
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 60, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.75, ease }}
+          animate={started ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 60, scale: 0.94 }}
+          transition={{ duration: 1.1, delay: 0.4, ease }}
           className="z-10 sm:-mt-8"
         >
           <div className="animate-float [animation-delay:-2.5s]">
@@ -96,8 +102,8 @@ export function Hero() {
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 40, rotate: 3 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 1.1, delay: 0.9, ease }}
+          animate={started ? { opacity: 1, y: 0, rotate: 0 } : { opacity: 0, y: 40, rotate: 3 }}
+          transition={{ duration: 1, delay: 0.54, ease }}
           className="sm:rotate-2"
         >
           <div className="animate-float [animation-delay:-4.5s]">

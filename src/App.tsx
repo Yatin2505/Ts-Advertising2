@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
+import { IntroOverlay } from './components/IntroOverlay'
 import { brand, posts } from './content'
+import { INTRO, IntroContext } from './lib/intro'
 import { match, scrollToHash, useLocation } from './lib/router'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
@@ -59,6 +61,31 @@ export function App() {
   const first = useRef(true)
   const title = hit ? (typeof hit.route.title === 'function' ? hit.route.title(hit.params) : hit.route.title) : 'Page not found'
 
+  // Play the logo-cutout entrance only on a fresh load of the home page.
+  // Deep links, hashes and reduced-motion visits show the page at once.
+  const [intro] = useState(() => {
+    if (window.location.pathname !== '/' || window.location.hash) return false
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  const [heroStarted, setHeroStarted] = useState(!intro)
+  const [introDone, setIntroDone] = useState(!intro)
+
+  useEffect(() => {
+    if (!intro) return
+    // The hero starts at 80% of the opening motion; the cover goes at the end.
+    const start = window.setTimeout(() => setHeroStarted(true), INTRO.heroStart)
+    const end = window.setTimeout(() => setIntroDone(true), INTRO.total)
+    const block = (e: Event) => e.preventDefault()
+    window.addEventListener('wheel', block, { passive: false })
+    window.addEventListener('touchmove', block, { passive: false })
+    return () => {
+      window.clearTimeout(start)
+      window.clearTimeout(end)
+      window.removeEventListener('wheel', block)
+      window.removeEventListener('touchmove', block)
+    }
+  }, [intro])
+
   useEffect(() => {
     document.title = title === brand.name ? brand.name : `${title} · ${brand.name}`
   }, [title])
@@ -85,7 +112,7 @@ export function App() {
   }, [path, hash])
 
   return (
-    <>
+    <IntroContext.Provider value={heroStarted}>
       <a
         href="#main"
         className="sr-only rounded-[10px] bg-violet px-4 py-2.5 text-[14px] font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]"
@@ -97,6 +124,7 @@ export function App() {
         <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
       </main>
       <Footer />
-    </>
+      {intro && !introDone ? <IntroOverlay /> : null}
+    </IntroContext.Provider>
   )
 }
