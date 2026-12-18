@@ -1,19 +1,28 @@
 import { motion } from 'motion/react'
-import { ArrowRight, Lock } from 'lucide-react'
+import { ArrowRight, BarChart3, Layers, Play, Users } from 'lucide-react'
+import type { ReactNode } from 'react'
 
 import { Button } from '../components/Button'
+import { HeroVisual } from '../components/HeroVisual'
 import { hero } from '../content'
 import { useIntroStarted } from '../lib/intro'
 
 const ease = [0.22, 1, 0.36, 1] as const
+
+const proofIcons: Record<string, ReactNode> = {
+  chart: <BarChart3 />,
+  users: <Users />,
+  layers: <Layers />,
+}
 
 export function Hero() {
   // Starts at once on a normal visit; on the first load the intro cover
   // releases it at 80% of the opening motion, so the headline rises in
   // while the aperture is still opening.
   const started = useIntroStarted()
-  const leadWords = hero.title.split(' ')
-  const words = [...leadWords, ...hero.accent.split(' ')]
+  const lines = hero.titleLines.map((line) => line.split(' '))
+  const totalWords = lines.reduce((n, l) => n + l.length, 0) + hero.accent.split(' ').length
+  let index = 0
 
   const rise = (delay: number, y = 14) => ({
     initial: { opacity: 0, y },
@@ -21,120 +30,107 @@ export function Hero() {
     transition: { duration: 0.6, delay, ease },
   })
 
+  const word = (w: string, accent = false) => {
+    const i = index++
+    return (
+      <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        <motion.span
+          className={accent ? 'inline-block text-violet-text' : 'inline-block'}
+          initial={{ y: '105%' }}
+          animate={started ? { y: 0 } : { y: '105%' }}
+          transition={{ duration: 0.9, delay: i * 0.055, ease }}
+        >
+          {w}
+          {i < totalWords - 1 ? '\u00A0' : ''}
+        </motion.span>
+      </span>
+    )
+  }
+
   return (
-    <section id="top" className="relative overflow-hidden pt-[128px] pb-16 sm:pt-[160px] lg:pt-[176px] lg:pb-24">
-      {/* quiet backdrop: soft violet bloom and a faint dot grid */}
-      <div aria-hidden className="dots pointer-events-none absolute inset-x-0 top-0 h-[520px]" />
+    <section id="top" className="relative overflow-hidden pt-[116px] pb-14 sm:pt-[136px] lg:pt-[150px] lg:pb-24">
+      {/* soft lilac glow on the right, like the reference design */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-160px] h-[560px] w-[900px] max-w-[130%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_78%_35%,rgb(92_84_228/0.15),transparent_65%)]"
       />
+      <div aria-hidden className="dots pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60" />
 
-      <div className="relative mx-auto flex max-w-[1120px] flex-col items-center px-4 text-center">
-        <motion.div {...rise(0, 8)} className="inline-flex items-center gap-2 rounded-full border border-hairline bg-tint py-1.5 pl-1.5 pr-4 text-[13px] font-medium text-soft backdrop-blur">
-          <span className="grid size-6 place-items-center rounded-full bg-white p-[4px] shadow-[0_2px_8px_-2px_rgb(92_84_228/0.55)]">
-            <img src="/ts-advertising-mark.png?v=2" alt="" className="h-full w-full object-contain" />
-          </span>
-          {hero.badge}
-        </motion.div>
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-6 xl:gap-12">
+        <div className="flex flex-col items-start text-left">
+          <motion.div
+            {...rise(0, 8)}
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/75 py-1.5 pl-3 pr-4 text-[12px] font-medium text-soft shadow-[0_4px_16px_-8px_rgb(92_84_228/0.45)] backdrop-blur sm:text-[13px]"
+          >
+            <span className="size-2 rounded-full bg-violet round" aria-hidden />
+            {hero.badge}
+          </motion.div>
 
-        <h1 className="mt-6 max-w-[900px] font-display text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-balance sm:text-[60px] lg:text-[76px]">
-          {words.map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-              <motion.span
-                className={i >= leadWords.length ? 'inline-block text-violet-text' : 'inline-block'}
-                initial={{ y: '105%' }}
-                animate={started ? { y: 0 } : { y: '105%' }}
-                transition={{ duration: 0.9, delay: i * 0.06, ease }}
+          <h1 className="mt-6 font-display text-[38px] font-semibold leading-[1.03] tracking-[-0.04em] sm:text-[54px] lg:text-[54px] xl:text-[64px]">
+            {lines.map((words, li) => (
+              <span key={li} className="block">
+                {words.map((w) => word(w))}
+              </span>
+            ))}
+            <span className="relative inline-block">
+              {hero.accent.split(' ').map((w) => word(w, true))}
+              {/* hand-drawn underline under the violet words */}
+              <svg
+                aria-hidden
+                viewBox="0 0 340 22"
+                preserveAspectRatio="none"
+                fill="none"
+                className="pointer-events-none absolute -bottom-[0.1em] left-[1%] h-[0.2em] w-[98%] overflow-visible"
               >
-                {word}
-                {i < words.length - 1 ? '\u00A0' : ''}
-              </motion.span>
+                <motion.path
+                  d="M4 14 C 88 3 228 4 336 13"
+                  stroke="var(--color-violet)"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={started ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
+                  transition={{ duration: 0.7, delay: 0.5, ease }}
+                />
+              </svg>
             </span>
-          ))}
-        </h1>
+          </h1>
 
-        <motion.p {...rise(0.14)} className="mt-6 max-w-[600px] text-[16px] leading-relaxed text-muted text-pretty sm:text-[18px]">
-          {hero.body}
-        </motion.p>
+          <motion.p {...rise(0.16)} className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-muted text-pretty sm:text-[17px]">
+            {hero.body}
+          </motion.p>
 
-        <motion.div {...rise(0.22)} className="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-          <Button href={hero.primary.href} size="lg" className="!px-[24px]">
-            {hero.primary.label}
-            <ArrowRight className="size-[19px] transition-transform duration-300 group-hover/button:translate-x-1" strokeWidth={2.2} />
-          </Button>
-          <Button href={hero.secondary.href} variant="outline" size="lg">
-            {hero.secondary.label}
-          </Button>
-        </motion.div>
+          <motion.div {...rise(0.24)} className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <Button href={hero.primary.href} size="lg" className="!px-[22px]">
+              {hero.primary.label}
+              <ArrowRight className="size-[18px] transition-transform duration-300 group-hover/button:translate-x-1" strokeWidth={2.2} />
+            </Button>
+            <Button href={hero.secondary.href} variant="outline" size="lg" className="!px-[20px]">
+              <span className="grid size-[22px] place-items-center rounded-full border border-current opacity-80 round">
+                <Play className="ml-[1px] size-[10px] fill-current" aria-hidden />
+              </span>
+              {hero.secondary.label}
+            </Button>
+          </motion.div>
 
-        <motion.ul {...rise(0.3)} className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-[14px] text-muted">
-          {hero.proof.map((s, i) => (
-            <li key={s.label} className="flex items-baseline gap-1.5">
-              {i > 0 ? <span aria-hidden className="mr-5 hidden size-1 self-center rounded-full bg-faint/60 sm:inline-block" /> : null}
-              <span className="font-display text-[19px] font-semibold tracking-[-0.02em] text-fg tabular">{s.value}</span>
-              {s.label}
-            </li>
-          ))}
-        </motion.ul>
-      </div>
-
-      {/* minimal browser frame showing real work across our services */}
-      <motion.div
-        initial={{ opacity: 0, y: 44 }}
-        animate={started ? { opacity: 1, y: 0 } : { opacity: 0, y: 44 }}
-        transition={{ duration: 1.1, delay: 0.34, ease }}
-        className="relative mx-auto mt-14 w-full max-w-[1060px] px-4 sm:mt-16"
-      >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
-        />
-        <div className="depth relative overflow-hidden rounded-[26px] bg-surface p-2 shadow-[0_40px_100px_-50px_rgb(92_84_228/0.7)] sm:rounded-[30px] sm:p-3">
-          <div className="flex items-center gap-2 px-2 pb-2.5 pt-1.5 sm:px-3 sm:pb-3">
-            <span className="flex gap-1.5" aria-hidden>
-              <span className="size-2.5 rounded-full bg-tint-hover round" />
-              <span className="size-2.5 rounded-full bg-tint-hover round" />
-              <span className="size-2.5 rounded-full bg-tint-hover round" />
-            </span>
-            <span className="mx-auto flex h-7 items-center gap-1.5 rounded-full bg-tint px-3 text-[12px] text-muted">
-              <Lock className="size-3" aria-hidden />
-              ts-advertising.in
-            </span>
-            <span className="w-[42px]" aria-hidden />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 sm:gap-3">
-            {hero.showcase.map((s, i) => (
-              <figure
-                key={s.tag}
+          <motion.ul {...rise(0.32)} className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-6">
+            {hero.proof.map((p, i) => (
+              <li
+                key={p.label}
                 className={
-                  i === 0
-                    ? 'group relative col-span-2 overflow-hidden rounded-[18px] sm:rounded-[22px]'
-                    : 'group relative col-span-1 overflow-hidden rounded-[14px] sm:rounded-[20px]'
+                  i > 0
+                    ? 'flex items-center gap-2 border-l border-hairline-strong pl-5 text-[13px] text-soft sm:pl-6 sm:text-[14px]'
+                    : 'flex items-center gap-2 text-[13px] text-soft sm:text-[14px]'
                 }
               >
-                <img
-                  src={s.image}
-                  alt={s.alt}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className={
-                    i === 0
-                      ? 'aspect-[16/9] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.03] sm:aspect-[21/9]'
-                      : 'aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04] sm:aspect-[16/10]'
-                  }
-                />
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 p-3 text-left text-white sm:p-5">
-                  <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/70 sm:text-[11px]">{s.tag}</span>
-                  <span className="font-display text-[14px] font-semibold leading-snug tracking-[-0.02em] text-balance sm:text-[20px]">{s.title}</span>
-                </figcaption>
-              </figure>
+                <span className="text-violet-text [&_svg]:size-[18px]">{proofIcons[p.icon]}</span>
+                {p.label}
+              </li>
             ))}
-          </div>
+          </motion.ul>
         </div>
-      </motion.div>
+
+        <HeroVisual started={started} />
+      </div>
     </section>
   )
 }

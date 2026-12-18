@@ -30,22 +30,27 @@ export const nav = {
 }
 
 export const hero = {
-  badge: 'Digital agency in India',
-  title: 'We build brands that',
-  accent: 'grow online',
-  body: 'TS-ADVERTISING builds websites, apps and software. We bring you customers with reels, daily posts, Meta ads and Google ads. One team does it all.',
-  proof: [
-    { value: '150+', label: 'happy clients' },
-    { value: '600+', label: 'projects delivered' },
-    { value: '12', label: 'years in business' },
-  ],
-  showcase: [
-    { tag: 'Websites', title: 'Fast sites that bring leads', image: '/images/website.jpg', alt: 'A workspace with a website shown on a desktop screen, tablet and phone' },
-    { tag: 'Digital marketing', title: 'Reels, posts and ads', image: '/images/marketing.jpg', alt: 'A team planning a digital marketing campaign with sticky notes on a wall' },
-    { tag: 'Apps & software', title: 'Apps built for you', image: '/images/app.jpg', alt: 'A hand holding a phone that shows a clean mobile app screen' },
-  ],
+  badge: 'Digital Marketing & Web Development Agency',
+  titleLines: ['Grow Your Brand', 'with Smart'],
+  accent: 'Digital Marketing',
+  body: 'We help businesses build a strong online presence, bring in the right customers and turn attention into real growth. Websites, apps, software and digital marketing, all in one place.',
   primary: { label: 'Get a free quote', href: '/contact' },
-  secondary: { label: 'See our services', href: '/services' },
+  secondary: { label: 'See our work', href: '/services' },
+  proof: [
+    { icon: 'chart', label: 'More visibility' },
+    { icon: 'users', label: 'Quality leads' },
+    { icon: 'layers', label: 'Real business growth' },
+  ],
+  visual: {
+    metric: '+312%',
+    metricLabel: 'Growth',
+    cards: [
+      { label: 'Meta Ads', icon: 'megaphone' },
+      { label: 'Google Ads', icon: 'search' },
+      { label: 'Reels & Content', icon: 'video' },
+      { label: 'Brand Growth', icon: 'trending' },
+    ],
+  },
   // Art used on the login and style guide screens.
   card: {
     holder: 'Your Brand',
