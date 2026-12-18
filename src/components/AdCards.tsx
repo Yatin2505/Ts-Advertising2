@@ -16,7 +16,7 @@ export function ReachCard() {
     <div className="w-full overflow-hidden rounded-[24px] bg-white p-[2px] text-ink shadow-[0_30px_70px_-30px_rgb(92_84_228/0.55)]">
       <div className="flex items-center gap-[14px] rounded-t-[22px] bg-[linear-gradient(180deg,#efedff,#e6e3ff)] px-[16px] pt-[16px] pb-[17px]">
         <span className="grid size-12 shrink-0 place-items-center rounded-[13px] bg-white p-[6px] shadow-[inset_0_1px_0_rgb(255_255_255/0.6)]">
-          <img src="/ts-advertising-mark.png" alt="" className="h-full w-full object-contain" aria-hidden />
+          <img src="/ts-advertising-mark.png?v=2" alt="" className="h-full w-full object-contain" aria-hidden />
         </span>
         <div className="leading-tight">
           <div className="font-display text-[19px] font-semibold tracking-[-0.03em]">{a.name}</div>
@@ -60,7 +60,7 @@ export function SocialCard() {
     <div className="w-full overflow-hidden rounded-[24px] bg-[linear-gradient(160deg,#6a62f5_0%,#4a41cf_55%,#2c2490_100%)] p-3 text-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9),0_0_0_1px_rgb(255_255_255/0.08)]">
       <div className="flex items-center gap-2.5 px-1 pt-1 pb-3">
         <span className="grid size-9 place-items-center overflow-hidden rounded-full bg-white p-[4px] round">
-          <img src="/ts-advertising-mark.png" alt="" className="h-full w-full object-contain" aria-hidden />
+          <img src="/ts-advertising-mark.png?v=2" alt="" className="h-full w-full object-contain" aria-hidden />
         </span>
         <div className="leading-tight">
           <div className="text-[14px] font-medium">sunrise.cafe</div>

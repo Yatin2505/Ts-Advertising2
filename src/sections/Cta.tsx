@@ -18,7 +18,7 @@ export function Cta() {
           <div className="depth relative overflow-hidden rounded-[32px] bg-cta-panel px-6 py-16 sm:px-14 sm:py-20">
             <div className="pointer-events-none absolute right-6 bottom-6 hidden rotate-[-6deg] lg:block xl:right-10 xl:bottom-8" aria-hidden>
               <div className="animate-float grid size-[250px] place-items-center rounded-[44px] bg-white p-6 shadow-[0_40px_90px_-30px_rgb(92_84_228/0.8)] xl:size-[300px] xl:rounded-[52px] xl:p-8">
-                <img src="/ts-advertising-logo.png" alt="TS-ADVERTISING" className="h-full w-full object-contain" />
+                <img src="/ts-advertising-logo.png?v=2" alt="TS-ADVERTISING" className="h-full w-full object-contain" />
               </div>
             </div>
             <div className="relative max-w-[560px]">
