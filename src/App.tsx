@@ -75,16 +75,23 @@ export function App() {
     // The hero starts at 80% of the opening motion; the cover goes at the end.
     const start = window.setTimeout(() => setHeroStarted(true), INTRO.heroStart)
     const end = window.setTimeout(() => setIntroDone(true), INTRO.total)
+    return () => {
+      window.clearTimeout(start)
+      window.clearTimeout(end)
+    }
+  }, [intro])
+
+  // Stop page scroll only while the cover is on screen, then let go.
+  useEffect(() => {
+    if (!intro || introDone) return
     const block = (e: Event) => e.preventDefault()
     window.addEventListener('wheel', block, { passive: false })
     window.addEventListener('touchmove', block, { passive: false })
     return () => {
-      window.clearTimeout(start)
-      window.clearTimeout(end)
       window.removeEventListener('wheel', block)
       window.removeEventListener('touchmove', block)
     }
-  }, [intro])
+  }, [intro, introDone])
 
   useEffect(() => {
     document.title = title === brand.name ? brand.name : `${title} · ${brand.name}`
