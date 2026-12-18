@@ -21,7 +21,7 @@ const icons: Record<string, ReactNode> = {
 
 export function Features() {
   return (
-    <section id="services" className="relative py-20 sm:py-28">
+    <section id="services" className="relative py-12 sm:py-16">
       <Container>
         <SectionHeading eyebrow={features.eyebrow} title={features.title} body={features.body} />
 

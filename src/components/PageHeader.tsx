@@ -28,7 +28,7 @@ export function PageHeader({
 }) {
   const words = title.split(' ')
   return (
-    <header className={cx('relative overflow-hidden pt-[136px] pb-14 sm:pt-[170px] sm:pb-20', className)}>
+    <header className={cx('relative overflow-hidden pt-[108px] pb-10 sm:pt-[128px] sm:pb-12', className)}>
       <div aria-hidden className="dots pointer-events-none absolute inset-0" />
       <div
         aria-hidden

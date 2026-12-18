@@ -13,7 +13,7 @@ const glyphs = [
 export function LogoCloud() {
   const row = [...logos, ...logos]
   return (
-    <section className="relative border-y border-hairline py-12">
+    <section className="relative border-y border-hairline py-9">
       <Container>
         <Reveal>
           <p className="text-center text-[14px] text-faint">Trusted by 150+ local businesses and growing brands</p>

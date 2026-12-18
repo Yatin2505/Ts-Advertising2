@@ -48,7 +48,7 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative overflow-hidden pt-[116px] pb-14 sm:pt-[136px] lg:pt-[150px] lg:pb-24">
+    <section id="top" className="relative overflow-hidden pt-[108px] pb-10 sm:pt-[124px] sm:pb-12 lg:pt-[140px] lg:pb-14">
       {/* soft lilac glow on the right, like the reference design */}
       <div
         aria-hidden

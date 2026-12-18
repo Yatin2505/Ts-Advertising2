@@ -18,7 +18,7 @@ const ease = [0.22, 1, 0.36, 1] as const
  */
 export function AuthShell({ title, body, children, footer }: { title: string; body: string; children: ReactNode; footer: ReactNode }) {
   return (
-    <div className="relative overflow-hidden pt-[112px] pb-20 sm:pt-[150px]">
+    <div className="relative overflow-hidden pt-[100px] pb-12 sm:pt-[124px]">
       <div aria-hidden className="dots pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,520px)_1fr] lg:px-[45px]">
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>

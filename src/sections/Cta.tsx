@@ -12,10 +12,10 @@ export function Cta() {
   const { email, setEmail, state, error, submit } = useSubscribe()
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28">
+    <section id="contact" className="relative py-12 sm:py-16">
       <Container>
         <Reveal>
-          <div className="depth relative overflow-hidden rounded-[32px] bg-cta-panel px-6 py-16 sm:px-14 sm:py-20">
+          <div className="depth relative overflow-hidden rounded-[32px] bg-cta-panel px-6 py-10 sm:px-14 sm:py-14">
             <div className="pointer-events-none absolute right-6 bottom-6 hidden rotate-[-6deg] lg:block xl:right-10 xl:bottom-8" aria-hidden>
               <div className="animate-float grid size-[250px] place-items-center rounded-[44px] bg-white p-6 shadow-[0_40px_90px_-30px_rgb(92_84_228/0.8)] xl:size-[300px] xl:rounded-[52px] xl:p-8">
                 <img src="/ts-advertising-logo.png?v=2" alt="TS-ADVERTISING" className="h-full w-full object-contain" />

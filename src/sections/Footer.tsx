@@ -5,7 +5,7 @@ import { Link } from '../lib/router'
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-hairline pt-16 pb-10">
+    <footer className="relative border-t border-hairline pt-12 pb-8">
       <Container>
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div className="col-span-2 md:col-span-1">

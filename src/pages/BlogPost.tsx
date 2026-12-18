@@ -115,7 +115,7 @@ export function BlogPost({ slug }: { slug?: string }) {
     <>
       <ReadingProgress />
       <article>
-        <header className="relative overflow-hidden pt-[128px] sm:pt-[160px]">
+        <header className="relative overflow-hidden pt-[104px] sm:pt-[124px]">
           <div aria-hidden className="dots pointer-events-none absolute inset-0" />
           <Container className="relative">
             <div className="mx-auto max-w-[760px]">

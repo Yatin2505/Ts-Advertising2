@@ -55,7 +55,7 @@ export function PricingPage() {
         <Reveal>
           <Card
             padding="lg"
-            className="overflow-hidden bg-cta-panel text-center sm:!py-16"
+            className="overflow-hidden bg-cta-panel text-center sm:!py-12"
           >
             <h2 className="mx-auto max-w-[640px] font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-balance sm:text-[48px]">
               {pricingPage.cta.title}

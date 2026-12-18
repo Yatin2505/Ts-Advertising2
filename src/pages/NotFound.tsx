@@ -10,7 +10,7 @@ const ease = [0.22, 1, 0.36, 1] as const
 export function NotFound() {
   const { path } = useLocation()
   return (
-    <section className="relative overflow-hidden pt-[140px] pb-24 sm:pt-[180px]">
+    <section className="relative overflow-hidden pt-[112px] pb-14 sm:pt-[132px]">
       <div aria-hidden className="dots pointer-events-none absolute inset-0" />
       <div className="relative mx-auto flex max-w-[760px] flex-col items-center px-4 text-center">
         <div className="relative flex items-center justify-center font-display text-[120px] font-semibold leading-none tracking-[-0.06em] sm:text-[200px]" aria-hidden>

@@ -68,7 +68,7 @@ const toc = [
 
 function Block({ id, title, usage, children }: { id: string; title: string; usage?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-hairline py-14 first:border-t-0 first:pt-0">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-28 border-t border-hairline py-10 first:border-t-0 first:pt-0">
       <h2 id={`${id}-h`} className="font-display text-[30px] font-semibold tracking-[-0.035em]">
         {title}
       </h2>
@@ -372,7 +372,7 @@ export function StyleGuide() {
         title="TS-ADVERTISING style guide"
         body="Tokens and components, rendered live by the same code the site uses. Edit tokens in src/styles.css and components in src/components."
       />
-      <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 pb-24 sm:px-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-[45px]">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 pb-14 sm:px-8 lg:grid-cols-[200px_minmax(0,1fr)] lg:px-[45px]">
         <nav aria-label="Style guide sections" className="hidden lg:block">
           <ul className="sticky top-[96px] flex flex-col gap-0.5 border-l border-hairline">
             {toc.map((t) => (
@@ -428,7 +428,7 @@ export function StyleGuide() {
             </div>
           </Block>
 
-          <Block id="space" title="Spacing & radii" usage={<>A 4px base. Sections use <code>py-20 sm:py-28</code> (Section), the page gutter is 16 / 32 / 45px (Container). Every rounded corner is a squircle via <code>corner-shape</code>; circles opt out with <code>.round</code>.</>}>
+          <Block id="space" title="Spacing & radii" usage={<>A 4px base. Sections use <code>py-12 sm:py-16</code> (Section), the page gutter is 16 / 32 / 45px (Container). Every rounded corner is a squircle via <code>corner-shape</code>; circles opt out with <code>.round</code>.</>}>
             <Specimen label="Spacing scale (px)" className="items-end">
               {spacing.map((s) => (
                 <div key={s} className="flex flex-col items-center gap-2">
