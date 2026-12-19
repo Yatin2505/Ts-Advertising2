@@ -39,11 +39,11 @@ export function PostCard({ post, cover, excerpt = false, className }: { post: Po
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={cx('depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface transition-colors duration-300 hover:bg-surface-2', className)}
+      className={cx('depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface transition-[background-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-surface-2 hover:shadow-[0_22px_45px_-28px_rgb(23_20_60/0.45)]', className)}
     >
       <PostCover background={cover} tag={post.tag} className="h-[180px]" />
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-[20px] font-semibold leading-snug tracking-[-0.025em] text-balance">{post.title}</h3>
+        <h3 className="font-display text-[20px] font-semibold leading-snug tracking-[-0.025em] text-balance transition-colors duration-300 group-hover:text-violet-text">{post.title}</h3>
         {excerpt ? <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">{post.excerpt}</p> : null}
         <div className="mt-auto flex items-center pt-6 text-[13px] text-muted">
           {post.date} · {post.read} read

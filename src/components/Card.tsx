@@ -41,7 +41,8 @@ export function Card({
         radius === 'card' ? 'rounded-card' : 'rounded-card-sm',
         variants[variant],
         pads[padding],
-        interactive && 'group transition-[background-color,transform] duration-300 hover:bg-surface-2',
+        interactive &&
+          'group transition-[background-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-surface-2 hover:shadow-[0_22px_45px_-28px_rgb(23_20_60/0.45)] active:translate-y-0 active:scale-[0.995]',
         className,
       )}
     >

@@ -13,7 +13,7 @@ import { cx } from '../lib/cx'
 */
 
 export const controlClass =
-  'w-full min-w-0 rounded-button bg-tint-strong px-4 text-[16px] text-fg outline-none ring-1 ring-hairline-strong transition-[box-shadow,background-color] duration-200 placeholder:text-faint hover:ring-fg/20 focus:bg-tint-hover focus:ring-2 focus:ring-violet-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-[#ff7b5c] aria-[invalid=true]:focus:ring-[#ff7b5c]'
+  'w-full min-w-0 rounded-button bg-tint-strong px-4 text-[16px] text-fg outline-none ring-1 ring-hairline-strong transition-[box-shadow,background-color,transform] duration-200 placeholder:text-faint hover:ring-fg/20 focus:scale-[1.005] focus:bg-tint-hover focus:shadow-[0_0_0_4px_rgb(92_84_228/0.16)] focus:ring-2 focus:ring-violet-text focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-[#ff7b5c] aria-[invalid=true]:focus:ring-[#ff7b5c]'
 
 export type ControlProps = { id: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean }
 

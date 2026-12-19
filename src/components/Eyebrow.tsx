@@ -10,7 +10,10 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
         className,
       )}
     >
-      <span className="size-1.5 rounded-full bg-violet-text round" />
+      <span className="relative grid size-1.5 place-items-center round">
+        <span className="absolute inset-0 animate-ping-soft rounded-full bg-violet-text round" aria-hidden />
+        <span className="relative size-1.5 rounded-full bg-violet-text round" />
+      </span>
       {children}
     </span>
   )

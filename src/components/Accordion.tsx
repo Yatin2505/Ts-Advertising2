@@ -16,7 +16,7 @@ export function Accordion({ items, defaultOpen = 0, className }: { items: Accord
       {items.map((item, i) => {
         const isOpen = open === i
         return (
-          <div key={item.q} className={cx('depth relative rounded-card-sm transition-colors', isOpen ? 'bg-surface-2' : 'bg-surface')}>
+          <div key={item.q} className={cx('depth relative rounded-card-sm transition-[background-color,transform] duration-300 hover:-translate-y-0.5', isOpen ? 'bg-surface-2' : 'bg-surface hover:bg-surface-2')}>
             <h3>
               <button
                 type="button"
@@ -24,13 +24,13 @@ export function Accordion({ items, defaultOpen = 0, className }: { items: Accord
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 aria-controls={`${id}-p${i}`}
-                className="flex min-h-[64px] w-full items-center gap-4 rounded-card-sm px-6 py-4 text-left text-[17px] font-medium tracking-[-0.015em]"
+                className="group/faq flex min-h-[64px] w-full items-center gap-4 rounded-card-sm px-6 py-4 text-left text-[17px] font-medium tracking-[-0.015em] transition-colors hover:text-violet-text"
               >
                 {item.q}
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-                  className={cx('ml-auto grid size-8 shrink-0 place-items-center rounded-full round', isOpen ? 'bg-violet text-white' : 'bg-tint-strong')}
+                  className={cx('ml-auto grid size-8 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-300 group-hover/faq:scale-110 round', isOpen ? 'bg-violet text-white' : 'bg-tint-strong')}
                 >
                   <Plus className="size-4" aria-hidden />
                 </motion.span>

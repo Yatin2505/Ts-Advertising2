@@ -12,11 +12,11 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-violet text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_30px_-12px_rgb(92_84_228/0.9)] hover:bg-violet-hover hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_14px_40px_-10px_rgb(106_98_245/0.9)]',
-  dark: 'bg-btn-dark text-white hover:bg-btn-dark-hover',
+    'bg-violet text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_10px_30px_-12px_rgb(92_84_228/0.9)] hover:-translate-y-0.5 hover:bg-violet-hover hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_14px_40px_-10px_rgb(106_98_245/0.9)]',
+  dark: 'bg-btn-dark text-white hover:bg-btn-dark-hover hover:-translate-y-0.5',
   ghost: 'text-muted hover:text-fg',
-  light: 'bg-white text-ink hover:bg-[#ececf1]',
-  outline: 'depth bg-tint text-fg hover:bg-tint-hover',
+  light: 'bg-white text-ink hover:bg-[#ececf1] hover:-translate-y-0.5',
+  outline: 'depth bg-tint text-fg hover:-translate-y-0.5 hover:bg-tint-hover',
 }
 
 const sizes: Record<ButtonSize, string> = {
@@ -39,8 +39,18 @@ export function Button(props: ButtonProps) {
   const classes = cx(base, variants[variant], sizes[size], variant === 'ghost' && 'px-2', className)
   const inner = (
     <>
+      {!loading && variant !== 'ghost' ? (
+        <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+          <span
+            className={cx(
+              'absolute inset-y-0 left-[-60%] w-[45%] skew-x-[-20deg] transition-[left] duration-[650ms] ease-out group-hover/button:left-[125%]',
+              variant === 'outline' ? 'bg-violet/10' : 'bg-white/20',
+            )}
+          />
+        </span>
+      ) : null}
       {loading ? <Loader2 className="size-[18px] animate-spin" aria-hidden /> : null}
-      {children}
+      <span className="relative inline-flex items-center justify-center gap-2.5">{children}</span>
     </>
   )
   if ('href' in rest && rest.href !== undefined) {

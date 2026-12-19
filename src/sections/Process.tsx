@@ -16,8 +16,12 @@ export function Process() {
               <li className="h-full">
                 <Card interactive className="flex h-full flex-col">
                   <span className="font-display text-[15px] font-semibold tracking-[0.04em] text-violet-text">{s.n}</span>
-                  <h3 className="mt-4 font-display text-[21px] font-semibold tracking-[-0.03em]">{s.title}</h3>
+                  <h3 className="mt-4 font-display text-[21px] font-semibold tracking-[-0.03em] transition-colors duration-300 group-hover:text-violet-text">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">{s.body}</p>
+                  <span
+                    aria-hidden
+                    className="mt-5 block h-[3px] w-10 origin-left rounded-full bg-violet/70 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-[2.4] round"
+                  />
                 </Card>
               </li>
             </Reveal>

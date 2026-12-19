@@ -93,11 +93,17 @@ export function Nav() {
                 href={link.href}
                 aria-current={isCurrent(link.href, path) ? 'page' : undefined}
                 className={cx(
-                  'relative py-2 text-[17px] tracking-[-0.01em] transition-colors duration-200',
-                  isActive ? 'text-violet-text' : 'text-fg hover:text-fg/70',
+                  'group/link relative py-2 text-[17px] tracking-[-0.01em] transition-colors duration-200',
+                  isActive ? 'text-violet-text' : 'text-fg hover:text-violet-text',
                 )}
               >
                 {link.label}
+                {!isActive && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-x-1 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full bg-violet-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/link:scale-x-100 round"
+                  />
+                )}
                 {isActive && (
                   <motion.span
                     layoutId="nav-underline"
@@ -122,7 +128,7 @@ export function Nav() {
                   aria-expanded={menuOpen}
                   aria-haspopup="true"
                   className={cx(
-                    'absolute -right-[18px] top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full transition-colors duration-200',
+                    'absolute -right-[18px] top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full transition-[color,transform] duration-200 hover:scale-110 active:scale-90',
                     isActive ? 'text-violet-text' : 'text-muted hover:text-fg',
                   )}
                 >

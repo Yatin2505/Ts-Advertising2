@@ -25,7 +25,7 @@ function ImagePreview({ src, alt, label }: { src: string; alt: string; label: st
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,var(--color-bloom),transparent)] blur-2xl round"
       />
-      <Card padding="none" className="group overflow-hidden p-2">
+      <Card padding="none" className="group overflow-hidden p-2 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_26px_55px_-30px_rgb(23_20_60/0.5)]">
         <div className="overflow-hidden rounded-[20px]">
           <img
             src={src}
@@ -132,8 +132,8 @@ export function FeaturesPage() {
               <Reveal delay={0.08}>
                 <ul className="mt-8 flex flex-col gap-3 text-[15px]">
                   {s.points.map((p) => (
-                    <li key={p} className="flex items-center gap-3 text-soft">
-                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-violet text-white round">
+                    <li key={p} className="group/pt flex items-center gap-3 text-soft transition-colors duration-300 hover:text-fg">
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-violet text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/pt:scale-110 group-hover/pt:-rotate-6 round">
                         <Check className="size-3" strokeWidth={3} aria-hidden />
                       </span>
                       {p}

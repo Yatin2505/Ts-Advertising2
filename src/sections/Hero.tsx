@@ -55,7 +55,10 @@ export function Hero() {
             {...rise(0, 8)}
             className="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface/75 py-1.5 pl-3 pr-4 text-[12px] font-medium text-soft shadow-[0_4px_16px_-8px_rgb(92_84_228/0.45)] backdrop-blur sm:text-[13px]"
           >
-            <span className="size-2 rounded-full bg-violet round" aria-hidden />
+            <span className="relative grid size-2 place-items-center round" aria-hidden>
+              <span className="absolute inset-0 animate-ping-soft rounded-full bg-violet round" />
+              <span className="relative size-2 rounded-full bg-violet round" />
+            </span>
             {hero.badge}
           </motion.div>
 
@@ -111,11 +114,13 @@ export function Hero() {
                 key={p.label}
                 className={
                   i > 0
-                    ? 'flex items-center gap-2 border-l border-hairline-strong pl-5 text-[13px] text-soft sm:pl-6 sm:text-[14px]'
-                    : 'flex items-center gap-2 text-[13px] text-soft sm:text-[14px]'
+                    ? 'group/proof flex items-center gap-2 border-l border-hairline-strong pl-5 text-[13px] text-soft transition-colors duration-300 hover:text-fg sm:pl-6 sm:text-[14px]'
+                    : 'group/proof flex items-center gap-2 text-[13px] text-soft transition-colors duration-300 hover:text-fg sm:text-[14px]'
                 }
               >
-                <span className="text-violet-text [&_svg]:size-[18px]">{proofIcons[p.icon]}</span>
+                <span className="text-violet-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/proof:-translate-y-0.5 group-hover/proof:scale-110 [&_svg]:size-[18px]">
+                  {proofIcons[p.icon]}
+                </span>
                 {p.label}
               </li>
             ))}

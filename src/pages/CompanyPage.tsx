@@ -60,15 +60,15 @@ function Story() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '0px 0px -10% 0px' }}
             transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative pb-10 pl-12 last:pb-0 sm:grid sm:grid-cols-[96px_48px_1fr] sm:items-start sm:pl-0"
+            className="group/mile relative pb-10 pl-12 last:pb-0 sm:grid sm:grid-cols-[96px_48px_1fr] sm:items-start sm:pl-0"
           >
               <div className="font-display text-[15px] font-semibold tracking-[-0.01em] text-violet-text sm:pt-[3px] sm:text-right sm:text-[17px]">{m.year}</div>
               <span
                 aria-hidden
-                className="absolute left-[9px] top-[5px] size-[14px] rounded-full bg-bg ring-[3px] ring-violet-text round sm:static sm:mx-auto sm:mt-[6px] sm:block"
+                className="absolute left-[9px] top-[5px] size-[14px] rounded-full bg-bg ring-[3px] ring-violet-text transition-transform duration-300 group-hover/mile:scale-125 round sm:static sm:mx-auto sm:mt-[6px] sm:block"
               />
               <div className="mt-1 sm:mt-0">
-                <h3 className="font-display text-[20px] font-semibold tracking-[-0.025em]">{m.title}</h3>
+                <h3 className="font-display text-[20px] font-semibold tracking-[-0.025em] transition-colors duration-300 group-hover/mile:text-violet-text">{m.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-muted text-pretty">{m.body}</p>
               </div>
           </motion.li>
@@ -88,7 +88,7 @@ function Values() {
           <Reveal key={v.title} delay={i * 0.06} className="h-full">
             <Card interactive className="h-full">
               <IconChip tone={i === 0 ? 'violet' : 'neutral'}>{valueIcons[v.icon]}</IconChip>
-              <h3 className="mt-6 font-display text-[20px] font-semibold tracking-[-0.025em]">{v.title}</h3>
+              <h3 className="mt-6 font-display text-[20px] font-semibold tracking-[-0.025em] transition-colors duration-300 group-hover:text-violet-text">{v.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">{v.body}</p>
             </Card>
           </Reveal>

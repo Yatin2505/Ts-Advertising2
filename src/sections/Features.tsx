@@ -48,12 +48,12 @@ export function Features() {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
+                    className="aspect-[16/10] w-full object-cover transition-[transform,filter] duration-[900ms] ease-out group-hover:scale-[1.05] group-hover:brightness-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
                   <IconChip tone={i === 0 ? 'violet' : 'neutral'}>{icons[s.icon] ?? <Globe />}</IconChip>
-                  <h3 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.03em]">{s.title}</h3>
+                  <h3 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.03em] transition-colors duration-300 group-hover:text-violet-text">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted text-pretty">{s.body}</p>
                 </div>
               </Card>

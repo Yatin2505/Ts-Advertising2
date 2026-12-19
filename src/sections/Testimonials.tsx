@@ -17,12 +17,19 @@ export function Testimonials() {
             <Card as="figure" interactive className="h-full">
               <div className="flex gap-1 text-warn" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, k) => (
-                  <Star key={k} className="size-4 fill-current" aria-hidden />
+                  <Star
+                    key={k}
+                    style={{ transitionDelay: `${k * 45}ms` }}
+                    className="size-4 fill-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:scale-110"
+                    aria-hidden
+                  />
                 ))}
               </div>
               <blockquote className="mt-5 text-[18px] leading-relaxed tracking-[-0.015em] text-pretty">“{t.quote}”</blockquote>
               <figcaption className="mt-7 flex items-center gap-3">
-                <Avatar name={t.name} hue={t.hue} size={44} />
+                <span className="inline-flex transition-transform duration-300 group-hover:scale-105">
+                  <Avatar name={t.name} hue={t.hue} size={44} />
+                </span>
                 <div className="leading-tight">
                   <div className="text-[15px] font-medium">{t.name}</div>
                   <div className="mt-0.5 text-[13px] text-muted">{t.role}</div>

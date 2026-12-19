@@ -16,7 +16,7 @@ export function Cta() {
       <Container>
         <Reveal>
           <div className="depth relative overflow-hidden rounded-[32px] bg-cta-panel px-6 py-10 sm:px-14 sm:py-14">
-            <div className="pointer-events-none absolute right-6 bottom-6 hidden rotate-[-6deg] lg:block xl:right-10 xl:bottom-8" aria-hidden>
+            <div className="pointer-events-none absolute right-6 bottom-6 hidden rotate-[-6deg] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-[4deg] hover:scale-105 lg:block xl:right-10 xl:bottom-8" aria-hidden>
               <div className="animate-float grid size-[250px] place-items-center rounded-[44px] bg-white p-6 shadow-[0_40px_90px_-30px_rgb(92_84_228/0.8)] xl:size-[300px] xl:rounded-[52px] xl:p-8">
                 <img src="/ts-advertising-logo.png?v=2" alt="TS-ADVERTISING" className="h-full w-full object-contain" />
               </div>

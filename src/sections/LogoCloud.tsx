@@ -22,8 +22,8 @@ export function LogoCloud() {
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]">
         <div className="flex w-max animate-marquee items-center gap-16 pr-16 hover:[animation-play-state:paused]">
           {row.map((name, i) => (
-            <div key={i} className="flex items-center gap-2.5 text-faint transition-colors duration-300 hover:text-fg">
-              <svg viewBox="0 0 18 18" className="size-[18px] fill-current" aria-hidden>
+            <div key={i} className="group/logo flex items-center gap-2.5 text-faint transition-[color,transform] duration-300 hover:-translate-y-0.5 hover:text-fg">
+              <svg viewBox="0 0 18 18" className="size-[18px] fill-current transition-transform duration-300 group-hover/logo:rotate-90" aria-hidden>
                 {glyphs[i % glyphs.length]}
               </svg>
               <span className="font-display text-[22px] font-semibold tracking-[-0.03em]">{name}</span>
