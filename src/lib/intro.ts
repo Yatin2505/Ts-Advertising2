@@ -1,23 +1,18 @@
 import { createContext, useContext } from 'react'
 
 /*
-  Logo-cutout entrance timing, in milliseconds from the first frame:
-  mark fades/scales in, then a small rectangular hole opens in the violet
-  cover, stretches wide, then tall until the real hero shows through.
-  `total` is when the overlay is removed; `heroStart` is 80% of it, so the
-  hero headline starts while the hole is still opening (last 20% overlap).
+  Preloader timing, in milliseconds from the first frame:
+  the logo, name and loading bar play in, then the cover slides up.
+  `total` is when the cover is removed; `heroStart` starts the hero
+  motion a little before the end so the page comes in smoothly.
 */
 export const INTRO = {
-  markIn: 240,
-  holeStart: 300,
-  formEnd: 390,
-  horizontalEnd: 770,
-  verticalEnd: 1090,
-  heroStart: 912, // 80% of 1140
-  total: 1140,
+  exitStart: 980,
+  heroStart: 860,
+  total: 1400,
 } as const
 
-// Hero reads this: false until the entrance reaches the 80% mark.
+// Hero reads this: false until the preloader starts its exit.
 // Default true so pages without the intro animate at once.
 export const IntroContext = createContext(true)
 
