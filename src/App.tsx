@@ -1,27 +1,23 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import type { ComponentType, ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 
 import { IntroOverlay } from './components/IntroOverlay'
 import { brand, posts } from './content'
 import { INTRO, IntroContext } from './lib/intro'
 import { match, scrollToHash, useLocation } from './lib/router'
+import { BlogIndex } from './pages/BlogIndex'
+import { BlogPost } from './pages/BlogPost'
+import { CompanyPage } from './pages/CompanyPage'
+import { ContactPage } from './pages/ContactPage'
+import { FeaturesPage } from './pages/FeaturesPage'
 import { Home } from './pages/Home'
+import { LogIn } from './pages/LogIn'
 import { NotFound } from './pages/NotFound'
+import { PricingPage } from './pages/PricingPage'
+import { SignUp } from './pages/SignUp'
+import { StyleGuide } from './pages/StyleGuide'
 import { Footer } from './sections/Footer'
 import { Nav } from './sections/Nav'
-
-// Inner pages load on demand so the landing page ships alone.
-const page = <K extends string>(load: () => Promise<Record<K, ComponentType<{ slug?: string }>>>, name: K) =>
-  lazy(() => load().then((m) => ({ default: m[name] })))
-const FeaturesPage = page(() => import('./pages/FeaturesPage'), 'FeaturesPage')
-const PricingPage = page(() => import('./pages/PricingPage'), 'PricingPage')
-const CompanyPage = page(() => import('./pages/CompanyPage'), 'CompanyPage')
-const BlogIndex = page(() => import('./pages/BlogIndex'), 'BlogIndex')
-const BlogPost = page(() => import('./pages/BlogPost'), 'BlogPost')
-const ContactPage = page(() => import('./pages/ContactPage'), 'ContactPage')
-const SignUp = page(() => import('./pages/SignUp'), 'SignUp')
-const LogIn = page(() => import('./pages/LogIn'), 'LogIn')
-const StyleGuide = page(() => import('./pages/StyleGuide'), 'StyleGuide')
 
 /*
   The route table. Each entry is a path pattern, a page title and the page.
@@ -128,7 +124,7 @@ export function App() {
       </a>
       <Nav />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">
-        <Suspense fallback={<div className="min-h-screen" />}>{hit ? hit.route.render(hit.params) : <NotFound />}</Suspense>
+        {hit ? hit.route.render(hit.params) : <NotFound />}
       </main>
       <Footer />
       {intro && !introDone ? <IntroOverlay /> : null}

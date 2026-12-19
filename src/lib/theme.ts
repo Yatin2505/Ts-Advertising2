@@ -5,7 +5,7 @@ export type Theme = 'dark' | 'light'
 const KEY = 'ts-theme'
 
 export function systemTheme(): Theme {
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return 'light'
 }
 
 export function storedTheme(): Theme | null {
@@ -27,7 +27,7 @@ export function applyTheme(theme: Theme) {
 }
 
 export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
 }
 
 /** Reads the theme set by the inline script in index.html; toggling saves it. */
