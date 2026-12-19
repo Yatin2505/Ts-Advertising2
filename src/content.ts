@@ -44,7 +44,7 @@ export const hero = {
   visual: {
     cards: [
       { label: 'Meta Ads', icon: 'megaphone' },
-      { label: 'Google Ads', icon: 'search' },
+      { label: 'Google Ads', icon: 'google' },
       { label: 'Reels & Content', icon: 'video' },
       { label: 'Brand Growth', icon: 'trending' },
     ],

@@ -49,14 +49,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-hidden pt-[108px] pb-10 sm:pt-[124px] sm:pb-12 lg:pt-[140px] lg:pb-14">
-      {/* soft lilac glow on the right, like the reference design */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_75%_at_78%_35%,rgb(92_84_228/0.15),transparent_65%)]"
-      />
-      <div aria-hidden className="dots pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60" />
-
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-6 xl:gap-12">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-6 xl:gap-10">
         <div className="flex flex-col items-start text-left">
           <motion.div
             {...rise(0, 8)}

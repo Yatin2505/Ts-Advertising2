@@ -239,16 +239,10 @@ html[data-theme='light'] .hero-shot-light {
 html[data-theme='light'] .hero-shot-dark {
   display: none;
 }
-/* Fade the picture edges into the page so no rectangle shows. */
+/* Fade the side edges into the page so no rectangle shows. */
 .hero-shot {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
 }
 
 /* Themed gradient panels (featured plan card, CTA banner). */
