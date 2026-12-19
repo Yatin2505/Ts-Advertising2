@@ -8,7 +8,6 @@ import { Container } from '../components/Container'
 import { IconChip } from '../components/IconChip'
 import { Logo } from '../components/Logo'
 import { Sheet } from '../components/Sheet'
-import { ThemeToggle } from '../components/ThemeToggle'
 import { nav } from '../content'
 import { cx } from '../lib/cx'
 import { isCurrent, Link, useLocation } from '../lib/router'
@@ -194,7 +193,6 @@ export function Nav() {
           <Button href={nav.cta.href} variant="dark" className="!px-[24px] max-sm:!hidden">
             {nav.cta.label}
           </Button>
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen(true)}

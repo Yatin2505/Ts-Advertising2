@@ -394,7 +394,7 @@ export function StyleGuide() {
 
         <div className="min-w-0">
           {/* ---------------- Tokens ---------------- */}
-          <Block id="colour" title="Colour" usage={<>The site has a dark theme and a light theme; the toggle in the nav switches them. The hex values below are the dark theme. Both themes share the same tokens, so use the token classes, not raw colours: <code>bg-surface</code>, <code>text-muted</code>, <code>bg-violet</code>. Violet is the one brand accent. Green means good news; coral means a limit or an error.</>}>
+          <Block id="colour" title="Colour" usage={<>The site uses the light theme for now. The hex values below are the dark theme. Both themes share the same tokens, so use the token classes, not raw colours: <code>bg-surface</code>, <code>text-muted</code>, <code>bg-violet</code>. Violet is the one brand accent. Green means good news; coral means a limit or an error.</>}>
             {colorTokens.map((g) => (
               <div key={g.group}>
                 <h3 className="mb-3 text-[14px] font-medium text-soft">{g.group}</h3>

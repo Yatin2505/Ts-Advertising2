@@ -477,6 +477,7 @@ export const company = {
   story: {
     eyebrow: 'Our story',
     title: 'From one desk to 150 happy clients',
+    body: 'We started with two friends, one room and a simple promise: good work at a fair price. That promise still runs everything we do.',
     milestones: [
       { year: '2014', title: 'One desk, one idea', body: 'Two friends start a small design shop in a single room.' },
       { year: '2016', title: 'First 25 clients', body: 'Local cafes, salons and shops trust us with their logos and flyers.' },

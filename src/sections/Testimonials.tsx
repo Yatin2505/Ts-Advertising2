@@ -15,12 +15,12 @@ export function Testimonials() {
         {testimonials.items.map((t, i) => (
           <Reveal key={t.name} delay={(i % 2) * 0.08}>
             <Card as="figure" interactive className="h-full">
-              <div className="flex gap-1 text-warn" role="img" aria-label="5 out of 5 stars">
+              <div className="flex gap-1.5" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, k) => (
                   <Star
                     key={k}
                     style={{ transitionDelay: `${k * 45}ms` }}
-                    className="size-4 fill-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:scale-110"
+                    className="size-[19px] fill-[#f8b500] stroke-[#b87400] [stroke-width:1.5] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:scale-110"
                     aria-hidden
                   />
                 ))}
