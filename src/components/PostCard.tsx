@@ -5,28 +5,26 @@ import { cx } from '../lib/cx'
 import { Link } from '../lib/router'
 import { Badge } from './Badge'
 
-// Post covers are drawn with gradients; replace with image URLs for real
-// photography (e.g. `url(/images/post-1.jpg) center/cover`).
-export const covers = [
-  'radial-gradient(80% 90% at 20% 20%, #5c54e4, transparent 60%), radial-gradient(70% 80% at 90% 90%, #ff5a36, transparent 60%), #0c0c10',
-  'radial-gradient(80% 90% at 80% 10%, #c58ef0, transparent 60%), radial-gradient(70% 80% at 10% 90%, #5c54e4, transparent 60%), #0c0c10',
-  'radial-gradient(80% 90% at 30% 80%, #16a34a, transparent 60%), radial-gradient(70% 80% at 90% 10%, #5fd7e4, transparent 60%), #0c0c10',
-  'radial-gradient(80% 90% at 70% 70%, #ff5a36, transparent 60%), radial-gradient(70% 80% at 10% 10%, #fbbf24, transparent 55%), #0c0c10',
-  'radial-gradient(80% 90% at 10% 60%, #5fd7e4, transparent 60%), radial-gradient(70% 80% at 90% 20%, #5c54e4, transparent 60%), #0c0c10',
-  'radial-gradient(80% 90% at 50% 0%, #c58ef0, transparent 60%), radial-gradient(70% 80% at 50% 100%, #16a34a, transparent 60%), #0c0c10',
-]
+// Real photo cover for each post, matched by slug.
+export const covers: Record<string, string> = {
+  'five-post-ideas': '/images/blog-post-ideas.jpg',
+  'new-brand-kit-service': '/images/blog-brand-kit.jpg',
+  'small-ad-budget': '/images/blog-ad-budget.jpg',
+  'design-tips-for-flyers': '/images/blog-flyers.jpg',
+  'banner-printing-guide': '/images/blog-banner-print.jpg',
+  'cafe-case-study': '/images/blog-cafe.jpg',
+}
+const fallbackCover = '/images/blog-post-ideas.jpg'
 
-export function coverFor(slug: string, list: { slug: string }[]) {
-  const i = Math.max(0, list.findIndex((p) => p.slug === slug))
-  return covers[i % covers.length]
+export function coverFor(slug: string, _list?: { slug: string }[]) {
+  return covers[slug] ?? fallbackCover
 }
 
-/** Gradient cover with a slow zoom on hover of the enclosing `group`. */
+/** Photo cover with a slow zoom on hover of the enclosing `group`. */
 export function PostCover({ background, tag, className }: { background: string; tag?: string; className?: string }) {
   return (
     <div className={cx('relative overflow-hidden', className)}>
-      <div aria-hidden className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" style={{ background }} />
-      <div aria-hidden className="dots absolute inset-0 opacity-60 [mask-image:none]" />
+      <div aria-hidden className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" style={{ background: `url(${background}) center / cover no-repeat` }} />
       {tag ? (
         <Badge tone="glass" className="absolute left-4 top-4">
           {tag}

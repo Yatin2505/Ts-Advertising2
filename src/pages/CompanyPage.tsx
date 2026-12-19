@@ -211,8 +211,8 @@ export function CompanyPage() {
       <Reveal className="mx-auto mt-14 max-w-[1120px] px-4">
         <Card padding="none" className="overflow-hidden p-2">
           <img
-            src="/images/team.jpg"
-            alt="The TS-ADVERTISING team working together in a bright studio"
+            src="/images/about-team.jpg"
+            alt="The TS-ADVERTISING team planning a campaign together in the office"
             loading="lazy"
             decoding="async"
             className="aspect-[16/9] w-full rounded-[20px] object-cover"
